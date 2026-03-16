@@ -66,13 +66,23 @@
             <div class="container-fluid px-3">
                 <ul class="nav" id="gradeTabs">
                     <li class="nav-item">
-                        <button class="nav-link active" data-grade="m1">
-                            <i class="fas fa-users me-1"></i> ข้อมูลผู้สมัคร ม.1
+                        <button class="nav-link active" data-grade="m1" data-round="ปกติ">
+                            <i class="fas fa-users me-1"></i> ม.1 ปกติ
                         </button>
                     </li>
                     <li class="nav-item">
-                        <button class="nav-link" data-grade="m4">
-                            <i class="fas fa-users me-1"></i> ข้อมูลผู้สมัคร ม.4
+                        <button class="nav-link" data-grade="m1" data-round="ความสามารถพิเศษ">
+                            <i class="fas fa-star me-1"></i> ม.1 พิเศษ
+                        </button>
+                    </li>
+                    <li class="nav-item">
+                        <button class="nav-link" data-grade="m4" data-round="ปกติ">
+                            <i class="fas fa-users me-1"></i> ม.4 ปกติ
+                        </button>
+                    </li>
+                    <li class="nav-item">
+                        <button class="nav-link" data-grade="m4" data-round="ความสามารถพิเศษ">
+                            <i class="fas fa-star me-1"></i> ม.4 พิเศษ
                         </button>
                     </li>
                     <li class="nav-item ms-auto">
@@ -131,7 +141,7 @@
                 </div>
                 <div class="table-responsive">
                     <table class="data-table">
-                        <thead>
+                        <thead id="tableHead">
                             <tr>
                                 <th>ลำดับ</th>
                                 <th>เลขที่สมัคร</th>
@@ -157,17 +167,17 @@
     <!-- Settings Panel (hidden by default) -->
             <div class="container-fluid px-3 py-4 hidden" id="settingsPanel">
                 <div class="row g-4">
-                    <!-- ม.1 Toggle -->
+                    <!-- ม.1 ปกติ Toggle -->
                     <div class="col-md-6">
                         <div class="card border-0 shadow-sm">
                             <div class="card-header bg-white border-bottom py-3">
-                                <h6 class="mb-0 fw-bold"><i class="fas fa-door-open me-2 text-primary"></i>ระบบรับสมัคร ม.1</h6>
+                                <h6 class="mb-0 fw-bold"><i class="fas fa-door-open me-2 text-primary"></i>ม.1 รอบปกติ</h6>
                             </div>
                             <div class="card-body p-4">
                                 <div class="d-flex align-items-center justify-content-between mb-3">
                                     <span class="fw-semibold">สถานะระบบ</span>
                                     <div class="form-check form-switch">
-                                        <input class="form-check-input system-toggle" type="checkbox" id="toggleM1" data-grade="m1" style="width: 3em; height: 1.5em; cursor: pointer;">
+                                        <input class="form-check-input system-toggle" type="checkbox" id="toggleM1" style="width: 3em; height: 1.5em; cursor: pointer;">
                                         <label class="form-check-label fw-bold ms-2" id="toggleM1Label" for="toggleM1">เปิดรับสมัคร</label>
                                     </div>
                                 </div>
@@ -178,23 +188,65 @@
                             </div>
                         </div>
                     </div>
-                    <!-- ม.4 Toggle -->
+                    <!-- ม.1 พิเศษ Toggle -->
                     <div class="col-md-6">
                         <div class="card border-0 shadow-sm">
                             <div class="card-header bg-white border-bottom py-3">
-                                <h6 class="mb-0 fw-bold"><i class="fas fa-door-open me-2 text-primary"></i>ระบบรับสมัคร ม.4</h6>
+                                <h6 class="mb-0 fw-bold"><i class="fas fa-star me-2 text-warning"></i>ม.1 ความสามารถพิเศษ</h6>
                             </div>
                             <div class="card-body p-4">
                                 <div class="d-flex align-items-center justify-content-between mb-3">
                                     <span class="fw-semibold">สถานะระบบ</span>
                                     <div class="form-check form-switch">
-                                        <input class="form-check-input system-toggle" type="checkbox" id="toggleM4" data-grade="m4" style="width: 3em; height: 1.5em; cursor: pointer;">
+                                        <input class="form-check-input system-toggle" type="checkbox" id="toggleM1Talent" style="width: 3em; height: 1.5em; cursor: pointer;">
+                                        <label class="form-check-label fw-bold ms-2" id="toggleM1TalentLabel" for="toggleM1Talent">เปิดรับสมัคร</label>
+                                    </div>
+                                </div>
+                                <div class="mb-0">
+                                    <label class="form-label text-muted small">ข้อความเมื่อปิดระบบ</label>
+                                    <textarea class="form-control" id="closeMsgM1Talent" rows="2" placeholder="ข้อความแจ้งเมื่อปิดรับสมัคร..."></textarea>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- ม.4 ปกติ Toggle -->
+                    <div class="col-md-6">
+                        <div class="card border-0 shadow-sm">
+                            <div class="card-header bg-white border-bottom py-3">
+                                <h6 class="mb-0 fw-bold"><i class="fas fa-door-open me-2 text-primary"></i>ม.4 รอบปกติ</h6>
+                            </div>
+                            <div class="card-body p-4">
+                                <div class="d-flex align-items-center justify-content-between mb-3">
+                                    <span class="fw-semibold">สถานะระบบ</span>
+                                    <div class="form-check form-switch">
+                                        <input class="form-check-input system-toggle" type="checkbox" id="toggleM4" style="width: 3em; height: 1.5em; cursor: pointer;">
                                         <label class="form-check-label fw-bold ms-2" id="toggleM4Label" for="toggleM4">เปิดรับสมัคร</label>
                                     </div>
                                 </div>
                                 <div class="mb-0">
                                     <label class="form-label text-muted small">ข้อความเมื่อปิดระบบ</label>
                                     <textarea class="form-control" id="closeMsgM4" rows="2" placeholder="ข้อความแจ้งเมื่อปิดรับสมัคร..."></textarea>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- ม.4 พิเศษ Toggle -->
+                    <div class="col-md-6">
+                        <div class="card border-0 shadow-sm">
+                            <div class="card-header bg-white border-bottom py-3">
+                                <h6 class="mb-0 fw-bold"><i class="fas fa-star me-2 text-warning"></i>ม.4 ความสามารถพิเศษ</h6>
+                            </div>
+                            <div class="card-body p-4">
+                                <div class="d-flex align-items-center justify-content-between mb-3">
+                                    <span class="fw-semibold">สถานะระบบ</span>
+                                    <div class="form-check form-switch">
+                                        <input class="form-check-input system-toggle" type="checkbox" id="toggleM4Talent" style="width: 3em; height: 1.5em; cursor: pointer;">
+                                        <label class="form-check-label fw-bold ms-2" id="toggleM4TalentLabel" for="toggleM4Talent">เปิดรับสมัคร</label>
+                                    </div>
+                                </div>
+                                <div class="mb-0">
+                                    <label class="form-label text-muted small">ข้อความเมื่อปิดระบบ</label>
+                                    <textarea class="form-control" id="closeMsgM4Talent" rows="2" placeholder="ข้อความแจ้งเมื่อปิดรับสมัคร..."></textarea>
                                 </div>
                             </div>
                         </div>
@@ -371,6 +423,27 @@
                         <div class="col-md-6">
                             <label class="form-label fw-bold">ประเภทการสมัคร</label>
                             <input type="text" class="form-control" id="editAdmissionType" readonly>
+                        </div>
+                        <div class="col-md-4 hidden" id="editTalentGroup">
+                            <label class="form-label fw-bold">ความสามารถพิเศษ</label>
+                            <select class="form-select" id="editTalentType">
+                                <option value="">-- ไม่ระบุ --</option>
+                                <option value="ดนตรีไทย">ด้านดนตรีไทย</option>
+                                <option value="ดนตรีสากล">ด้านดนตรีสากล</option>
+                                <option value="ทัศนศิลป์">ด้านทัศนศิลป์</option>
+                            </select>
+                        </div>
+                        <div class="col-md-4 hidden" id="editStudyPlanGroup">
+                            <label class="form-label fw-bold">แผนการเรียน</label>
+                            <select class="form-select" id="editStudyPlan">
+                                <option value="">-- ไม่ระบุ --</option>
+                                <option value="วิทยาศาสตร์-คณิตศาสตร์">วิทยาศาสตร์-คณิตศาสตร์</option>
+                                <option value="ภาษาอังกฤษ-คณิตศาสตร์">ภาษาอังกฤษ-คณิตศาสตร์</option>
+                                <option value="ภาษาอังกฤษ-ภาษาจีน">ภาษาอังกฤษ-ภาษาจีน</option>
+                                <option value="ภาษาอังกฤษ-ภาษาญี่ปุ่น">ภาษาอังกฤษ-ภาษาญี่ปุ่น</option>
+                                <option value="ศิลป์-ภาษาอังกฤษ">ศิลป์-ภาษาอังกฤษ</option>
+                                <option value="ศิลป์-การงานอาชีพ">ศิลป์-การงานอาชีพ</option>
+                            </select>
                         </div>
                     </div>
                 </div>

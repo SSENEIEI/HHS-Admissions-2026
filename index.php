@@ -37,19 +37,24 @@
 
         <div class="text-center mb-5">
             <h3 class="fw-bold" style="color: var(--primary-dark);">เลือกระดับชั้นที่ต้องการสมัคร</h3>
-            <p class="text-muted">กรุณาเลือกระดับชั้นเพื่อเริ่มกรอกใบสมัคร</p>
+            <p class="text-muted">กรุณาเลือกระดับชั้นและรอบการสมัครเพื่อเริ่มกรอกใบสมัคร</p>
         </div>
-        <div class="row justify-content-center g-4">
+
+        <!-- ม.1 -->
+        <div class="text-center mb-3">
+            <h5 class="fw-bold" style="color: var(--primary);"><i class="fas fa-graduation-cap me-2"></i>มัธยมศึกษาปีที่ 1</h5>
+        </div>
+        <div class="row justify-content-center g-4 mb-5">
             <div class="col-md-5 col-lg-4">
-                <a href="form.php?grade=m1" class="grade-card">
+                <a href="form.php?grade=m1&round=normal" class="grade-card">
                     <div class="card h-100">
-                        <div class="card-body text-center p-5">
+                        <div class="card-body text-center p-4">
                             <div class="grade-icon">
                                 <i class="fas fa-user-graduate"></i>
                             </div>
-                            <h4>มัธยมศึกษาปีที่ 1</h4>
-                            <p>Grade 7 (Secondary 1)</p>
-                            <span class="btn btn-primary btn-lg mt-3">
+                            <h4>ม.1 รอบปกติ</h4>
+                            <p>รับสมัครนักเรียนรอบทั่วไป</p>
+                            <span class="btn btn-primary btn-lg mt-2">
                                 <i class="fas fa-arrow-right me-2"></i>สมัครเรียน
                             </span>
                         </div>
@@ -57,15 +62,54 @@
                 </a>
             </div>
             <div class="col-md-5 col-lg-4">
-                <a href="form.php?grade=m4" class="grade-card">
+                <a href="form.php?grade=m1&round=talent" class="grade-card">
                     <div class="card h-100">
-                        <div class="card-body text-center p-5">
+                        <div class="card-body text-center p-4">
+                            <div class="grade-icon" style="background: linear-gradient(135deg, #ff9800, #f57c00);">
+                                <i class="fas fa-star"></i>
+                            </div>
+                            <h4>ม.1 ความสามารถพิเศษ</h4>
+                            <p>ดนตรีไทย / ดนตรีสากล / ทัศนศิลป์</p>
+                            <span class="btn btn-warning btn-lg mt-2 text-white">
+                                <i class="fas fa-arrow-right me-2"></i>สมัครเรียน
+                            </span>
+                        </div>
+                    </div>
+                </a>
+            </div>
+        </div>
+
+        <!-- ม.4 -->
+        <div class="text-center mb-3">
+            <h5 class="fw-bold" style="color: var(--primary);"><i class="fas fa-graduation-cap me-2"></i>มัธยมศึกษาปีที่ 4</h5>
+        </div>
+        <div class="row justify-content-center g-4">
+            <div class="col-md-5 col-lg-4">
+                <a href="form.php?grade=m4&round=normal" class="grade-card">
+                    <div class="card h-100">
+                        <div class="card-body text-center p-4">
                             <div class="grade-icon">
                                 <i class="fas fa-user-graduate"></i>
                             </div>
-                            <h4>มัธยมศึกษาปีที่ 4</h4>
-                            <p>Grade 10 (Secondary 4)</p>
-                            <span class="btn btn-primary btn-lg mt-3">
+                            <h4>ม.4 รอบปกติ</h4>
+                            <p>รับสมัครนักเรียนรอบทั่วไป</p>
+                            <span class="btn btn-primary btn-lg mt-2">
+                                <i class="fas fa-arrow-right me-2"></i>สมัครเรียน
+                            </span>
+                        </div>
+                    </div>
+                </a>
+            </div>
+            <div class="col-md-5 col-lg-4">
+                <a href="form.php?grade=m4&round=talent" class="grade-card">
+                    <div class="card h-100">
+                        <div class="card-body text-center p-4">
+                            <div class="grade-icon" style="background: linear-gradient(135deg, #ff9800, #f57c00);">
+                                <i class="fas fa-star"></i>
+                            </div>
+                            <h4>ม.4 ความสามารถพิเศษ</h4>
+                            <p>ดนตรีไทย / ดนตรีสากล / ทัศนศิลป์</p>
+                            <span class="btn btn-warning btn-lg mt-2 text-white">
                                 <i class="fas fa-arrow-right me-2"></i>สมัครเรียน
                             </span>
                         </div>

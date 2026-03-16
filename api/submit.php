@@ -10,7 +10,8 @@ if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
 $data = json_decode(file_get_contents('php://input'), true);
 
 // --- Check if system is open ---
-$gradeKey = 'system_open_' . ($data['grade_level'] ?? '');
+$roundSuffix = (isset($data['admission_round']) && $data['admission_round'] === 'ความสามารถพิเศษ') ? '_talent' : '';
+$gradeKey = 'system_open_' . ($data['grade_level'] ?? '') . $roundSuffix;
 $stmt = $pdo->prepare("SELECT setting_value FROM system_settings WHERE setting_key = ?");
 $stmt->execute([$gradeKey]);
 $isOpen = $stmt->fetchColumn();
@@ -96,6 +97,29 @@ $province = trim($data['province'] ?? '');
 $postalCode = trim($data['postal_code'] ?? '');
 $moveInDate = !empty($data['move_in_date']) ? trim($data['move_in_date']) : null;
 $admissionType = trim($data['admission_type'] ?? '');
+$admissionRound = trim($data['admission_round'] ?? 'ปกติ');
+$talentType = trim($data['talent_type'] ?? '');
+$studyPlan = trim($data['study_plan'] ?? '');
+
+// Validate admission round
+if (!in_array($admissionRound, ['ปกติ', 'ความสามารถพิเศษ'])) {
+    $admissionRound = 'ปกติ';
+}
+
+// Validate talent type if talent round
+if ($admissionRound === 'ความสามารถพิเศษ' && !in_array($talentType, ['ดนตรีไทย', 'ดนตรีสากล', 'ทัศนศิลป์'])) {
+    http_response_code(400);
+    echo json_encode(['success' => false, 'error' => 'กรุณาเลือกด้านความสามารถพิเศษ']);
+    exit;
+}
+
+// Validate study plan for ม.4
+$validPlans = ['วิทยาศาสตร์-คณิตศาสตร์', 'ภาษาอังกฤษ-คณิตศาสตร์', 'ภาษาอังกฤษ-ภาษาจีน', 'ภาษาอังกฤษ-ภาษาญี่ปุ่น', 'ศิลป์-ภาษาอังกฤษ', 'ศิลป์-การงานอาชีพ'];
+if ($data['grade_level'] === 'm4' && !in_array($studyPlan, $validPlans)) {
+    http_response_code(400);
+    echo json_encode(['success' => false, 'error' => 'กรุณาเลือกแผนการเรียน']);
+    exit;
+}
 
 // Check duplicate national ID
 $stmt = $pdo->prepare("SELECT id FROM applicants WHERE national_id = ?");
@@ -127,14 +151,18 @@ while ($stmt->fetch()) {
 // Insert
 try {
     $stmt = $pdo->prepare("INSERT INTO applicants
-        (application_no, grade_level, prefix, first_name, last_name, national_id,
+        (application_no, grade_level, admission_round, talent_type, study_plan,
+         prefix, first_name, last_name, national_id,
          date_of_birth, religion, nationality, house_number, village_no, soi, road,
          sub_district, district, province, postal_code, move_in_date, phone, admission_type)
-        VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)");
+        VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)");
 
     $stmt->execute([
         $applicationNo,
         $data['grade_level'],
+        $admissionRound,
+        $talentType,
+        $studyPlan,
         $prefix,
         $firstName,
         $lastName,

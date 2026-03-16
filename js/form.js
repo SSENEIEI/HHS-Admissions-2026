@@ -8,15 +8,46 @@
     // --- Grade Level from URL ---
     const params = new URLSearchParams(window.location.search);
     const grade = params.get('grade');
+    const round = params.get('round') || 'normal';
 
     if (!grade || !['m1', 'm4'].includes(grade)) {
         window.location.href = 'index.php';
         return;
     }
+    if (!['normal', 'talent'].includes(round)) {
+        window.location.href = 'index.php';
+        return;
+    }
 
     document.getElementById('gradeLevel').value = grade;
-    document.getElementById('gradeText').textContent =
-        grade === 'm1' ? 'มัธยมศึกษาปีที่ 1' : 'มัธยมศึกษาปีที่ 4';
+    const roundLabel = round === 'talent' ? 'ความสามารถพิเศษ' : 'ปกติ';
+    document.getElementById('admissionRound').value = roundLabel;
+
+    const gradeLabel = grade === 'm1' ? 'มัธยมศึกษาปีที่ 1' : 'มัธยมศึกษาปีที่ 4';
+    document.getElementById('gradeText').textContent = gradeLabel + ' (รอบ' + roundLabel + ')';
+
+    // Show talent section for talent round
+    if (round === 'talent') {
+        document.getElementById('talentSection').classList.remove('hidden');
+        document.getElementById('talentType').setAttribute('required', '');
+    }
+
+    // Show study plan section for ม.4
+    if (grade === 'm4') {
+        document.getElementById('studyPlanSection').classList.remove('hidden');
+        document.getElementById('studyPlan').setAttribute('required', '');
+
+        // ม.4 ไม่ต้องกรอกวันที่ย้ายเข้า, ระยะเวลาอยู่อาศัย, ประเภทการสมัคร
+        document.getElementById('moveInDateGroup').classList.add('hidden');
+        document.getElementById('residenceDurationGroup').classList.add('hidden');
+        document.getElementById('admissionTypeSection').classList.add('hidden');
+        // Remove required from move-in date and address selects
+        ['province', 'district', 'subDistrict', 'moveInDate'].forEach(id => {
+            const el = document.getElementById(id);
+            if (el) el.removeAttribute('required');
+        });
+        document.getElementById('admissionType').value = 'นอกเขตบริการ';
+    }
 
     // --- Check system status ---
     (async function checkSystemStatus() {
@@ -24,8 +55,9 @@
             const res = await fetch('api/settings.php');
             const result = await res.json();
             if (result.success) {
-                const key = 'system_open_' + grade;
-                const msgKey = 'close_message_' + grade;
+                const suffix = round === 'talent' ? '_talent' : '';
+                const key = 'system_open_' + grade + suffix;
+                const msgKey = 'close_message_' + grade + suffix;
                 if (result.settings[key] === '0') {
                     const msg = result.settings[msgKey] || 'ระบบปิดรับสมัครแล้ว';
                     document.querySelector('main').innerHTML = `
@@ -268,12 +300,18 @@
             { id: 'lastName', type: 'text' },
             { id: 'nationalId', type: 'text' },
             { id: 'dob', type: 'date' },
-            { id: 'phone', type: 'text' },
-            { id: 'province', type: 'select' },
-            { id: 'district', type: 'select' },
-            { id: 'subDistrict', type: 'select' },
-            { id: 'moveInDate', type: 'date' }
+            { id: 'phone', type: 'text' }
         ];
+
+        // Address fields required only for ม.1
+        if (grade === 'm1') {
+            requiredFields.push(
+                { id: 'province', type: 'select' },
+                { id: 'district', type: 'select' },
+                { id: 'subDistrict', type: 'select' },
+                { id: 'moveInDate', type: 'date' }
+            );
+        }
 
         requiredFields.forEach(f => {
             const el = document.getElementById(f.id);
@@ -301,15 +339,17 @@
             isValid = false;
         }
 
-        // Validate move-in date is not in the future
-        const moveInVal = moveInInput.value;
-        if (moveInVal) {
-            const moveInDate = new Date(moveInVal + 'T00:00:00');
-            const today = new Date();
-            today.setHours(0, 0, 0, 0);
-            if (moveInDate > today) {
-                moveInInput.classList.add('is-invalid');
-                isValid = false;
+        // Validate move-in date is not in the future (ม.1 only)
+        if (grade === 'm1') {
+            const moveInVal = moveInInput.value;
+            if (moveInVal) {
+                const moveInDate = new Date(moveInVal + 'T00:00:00');
+                const today = new Date();
+                today.setHours(0, 0, 0, 0);
+                if (moveInDate > today) {
+                    moveInInput.classList.add('is-invalid');
+                    isValid = false;
+                }
             }
         }
 
@@ -325,6 +365,9 @@
         // Prepare data
         const payload = {
             grade_level: document.getElementById('gradeLevel').value,
+            admission_round: document.getElementById('admissionRound').value,
+            talent_type: document.getElementById('talentType') ? document.getElementById('talentType').value : '',
+            study_plan: document.getElementById('studyPlan') ? document.getElementById('studyPlan').value : '',
             prefix: document.getElementById('prefix').value,
             first_name: document.getElementById('firstName').value.trim(),
             last_name: document.getElementById('lastName').value.trim(),

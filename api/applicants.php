@@ -10,6 +10,7 @@ if (empty($_SESSION['admin_logged_in'])) {
 }
 
 $grade = $_GET['grade'] ?? '';
+$round = $_GET['round'] ?? '';
 
 // Validate grade filter
 if ($grade !== '' && !in_array($grade, ['m1', 'm4'])) {
@@ -19,13 +20,26 @@ if ($grade !== '' && !in_array($grade, ['m1', 'm4'])) {
 }
 
 try {
+    $where = [];
+    $params = [];
+
     if ($grade) {
-        $stmt = $pdo->prepare("SELECT * FROM applicants WHERE grade_level = ? ORDER BY created_at DESC");
-        $stmt->execute([$grade]);
-    } else {
-        $stmt = $pdo->query("SELECT * FROM applicants ORDER BY created_at DESC");
+        $where[] = "grade_level = ?";
+        $params[] = $grade;
+    }
+    if ($round) {
+        $where[] = "admission_round = ?";
+        $params[] = $round;
     }
 
+    $sql = "SELECT * FROM applicants";
+    if ($where) {
+        $sql .= " WHERE " . implode(' AND ', $where);
+    }
+    $sql .= " ORDER BY created_at DESC";
+
+    $stmt = $pdo->prepare($sql);
+    $stmt->execute($params);
     $applicants = $stmt->fetchAll();
 
     // Count stats

@@ -27,7 +27,7 @@ $allowedFields = [
     'prefix', 'first_name', 'last_name', 'national_id', 'date_of_birth',
     'religion', 'nationality', 'house_number', 'village_no', 'soi', 'road',
     'sub_district', 'district', 'province', 'postal_code', 'move_in_date',
-    'phone', 'admission_type'
+    'phone', 'admission_type', 'admission_round', 'talent_type', 'study_plan'
 ];
 
 $updates = [];

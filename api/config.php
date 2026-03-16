@@ -65,6 +65,9 @@ try {
         id INT AUTO_INCREMENT PRIMARY KEY,
         application_no VARCHAR(20) NOT NULL UNIQUE,
         grade_level ENUM('m1', 'm4') NOT NULL,
+        admission_round VARCHAR(30) NOT NULL DEFAULT 'ปกติ',
+        talent_type VARCHAR(50) NOT NULL DEFAULT '',
+        study_plan VARCHAR(100) NOT NULL DEFAULT '',
         prefix VARCHAR(20) NOT NULL,
         first_name VARCHAR(100) NOT NULL,
         last_name VARCHAR(100) NOT NULL,
@@ -85,9 +88,15 @@ try {
         admission_type VARCHAR(50) NOT NULL DEFAULT '',
         created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
         INDEX idx_grade (grade_level),
+        INDEX idx_round (admission_round),
         INDEX idx_type (admission_type),
         INDEX idx_date (created_at)
     ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci");
+
+    // Add columns if they don't exist (for existing installations)
+    try { $pdo->exec("ALTER TABLE applicants ADD COLUMN admission_round VARCHAR(30) NOT NULL DEFAULT 'ปกติ' AFTER grade_level"); } catch (PDOException $e) {}
+    try { $pdo->exec("ALTER TABLE applicants ADD COLUMN talent_type VARCHAR(50) NOT NULL DEFAULT '' AFTER admission_round"); } catch (PDOException $e) {}
+    try { $pdo->exec("ALTER TABLE applicants ADD COLUMN study_plan VARCHAR(100) NOT NULL DEFAULT '' AFTER talent_type"); } catch (PDOException $e) {}
 
     // Auto-create system_settings table
     $pdo->exec("CREATE TABLE IF NOT EXISTS system_settings (
@@ -100,8 +109,12 @@ try {
     $pdo->exec("INSERT IGNORE INTO system_settings (setting_key, setting_value) VALUES
         ('system_open_m1', '1'),
         ('system_open_m4', '1'),
-        ('close_message_m1', 'ขณะนี้ระบบรับสมัครนักเรียนชั้น ม.1 ปิดรับสมัครแล้ว'),
-        ('close_message_m4', 'ขณะนี้ระบบรับสมัครนักเรียนชั้น ม.4 ปิดรับสมัครแล้ว'),
+        ('system_open_m1_talent', '1'),
+        ('system_open_m4_talent', '1'),
+        ('close_message_m1', 'ขณะนี้ระบบรับสมัครนักเรียนชั้น ม.1 (รอบปกติ) ปิดรับสมัครแล้ว'),
+        ('close_message_m4', 'ขณะนี้ระบบรับสมัครนักเรียนชั้น ม.4 (รอบปกติ) ปิดรับสมัครแล้ว'),
+        ('close_message_m1_talent', 'ขณะนี้ระบบรับสมัครนักเรียนชั้น ม.1 (ความสามารถพิเศษ) ปิดรับสมัครแล้ว'),
+        ('close_message_m4_talent', 'ขณะนี้ระบบรับสมัครนักเรียนชั้น ม.4 (ความสามารถพิเศษ) ปิดรับสมัครแล้ว'),
         ('announcement', 'โรงเรียนหัวหินเปิดรับสมัครนักเรียนระดับชั้น ม.1 และ ม.4 ภายในวันที่ 18 มีนาคม ถึง 29 มีนาคม พ.ศ. 2569')");
 
     // Insert default admin password (hashed) if not exist

@@ -37,6 +37,56 @@
 
             <form id="admissionForm" novalidate>
                 <input type="hidden" id="gradeLevel" name="grade_level" value="m1">
+                <input type="hidden" id="admissionRound" name="admission_round" value="ปกติ">
+
+                <!-- Talent Type Section (shown only for talent round) -->
+                <div class="form-section hidden" id="talentSection">
+                    <div class="form-section-title">
+                        <i class="fas fa-star"></i> ความสามารถพิเศษ
+                    </div>
+                    <p class="text-muted mb-3" style="font-size: 0.88rem;">
+                        <i class="fas fa-info-circle me-1"></i>
+                        กรุณาเลือกด้านความสามารถพิเศษที่ต้องการสมัคร
+                    </p>
+                    <div class="row g-3">
+                        <div class="col-md-6">
+                            <label class="form-label" for="talentType">ด้านความสามารถพิเศษ <span class="required">*</span></label>
+                            <select class="form-select" id="talentType" name="talent_type">
+                                <option value="">-- เลือกด้านความสามารถพิเศษ --</option>
+                                <option value="ดนตรีไทย">ด้านดนตรีไทย</option>
+                                <option value="ดนตรีสากล">ด้านดนตรีสากล</option>
+                                <option value="ทัศนศิลป์">ด้านทัศนศิลป์</option>
+                            </select>
+                            <div class="invalid-feedback">กรุณาเลือกด้านความสามารถพิเศษ</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Study Plan Section (shown only for ม.4) -->
+                <div class="form-section hidden" id="studyPlanSection">
+                    <div class="form-section-title">
+                        <i class="fas fa-book"></i> แผนการเรียน
+                    </div>
+                    <p class="text-muted mb-3" style="font-size: 0.88rem;">
+                        <i class="fas fa-info-circle me-1"></i>
+                        กรุณาเลือกแผนการเรียนที่ต้องการ (เฉพาะ ม.4)
+                    </p>
+                    <div class="row g-3">
+                        <div class="col-md-6">
+                            <label class="form-label" for="studyPlan">แผนการเรียน <span class="required">*</span></label>
+                            <select class="form-select" id="studyPlan" name="study_plan">
+                                <option value="">-- เลือกแผนการเรียน --</option>
+                                <option value="วิทยาศาสตร์-คณิตศาสตร์">วิทยาศาสตร์-คณิตศาสตร์</option>
+                                <option value="ภาษาอังกฤษ-คณิตศาสตร์">ภาษาอังกฤษ-คณิตศาสตร์</option>
+                                <option value="ภาษาอังกฤษ-ภาษาจีน">ภาษาอังกฤษ-ภาษาจีน</option>
+                                <option value="ภาษาอังกฤษ-ภาษาญี่ปุ่น">ภาษาอังกฤษ-ภาษาญี่ปุ่น</option>
+                                <option value="ศิลป์-ภาษาอังกฤษ">ศิลป์-ภาษาอังกฤษ</option>
+                                <option value="ศิลป์-การงานอาชีพ">ศิลป์-การงานอาชีพ</option>
+                            </select>
+                            <div class="invalid-feedback">กรุณาเลือกแผนการเรียน</div>
+                        </div>
+                    </div>
+                </div>
 
                 <!-- Section 1: Personal Info -->
                 <div class="form-section">
@@ -133,7 +183,7 @@
                 </div>
 
                 <!-- Section 2: Address -->
-                <div class="form-section">
+                <div class="form-section" id="addressSection">
                     <div class="form-section-title">
                         <i class="fas fa-map-marker-alt"></i> ที่อยู่ปัจจุบันตามทะเบียนบ้าน
                     </div>
@@ -198,14 +248,14 @@
                         </div>
 
                         <!-- Move-in Date -->
-                        <div class="col-md-5">
+                        <div class="col-md-5" id="moveInDateGroup">
                             <label class="form-label" for="moveInDate">วันที่ย้ายเข้าตามทะเบียนบ้าน <span class="required">*</span></label>
                             <input type="date" class="form-control" id="moveInDate" name="move_in_date" required>
                             <div class="invalid-feedback">กรุณาเลือกวันที่ย้ายเข้า</div>
                         </div>
 
                         <!-- Duration display -->
-                        <div class="col-md-4">
+                        <div class="col-md-4" id="residenceDurationGroup">
                             <label class="form-label">ระยะเวลาอยู่อาศัย</label>
                             <input type="text" class="form-control" id="residenceDuration" readonly placeholder="คำนวณอัตโนมัติ">
                         </div>
@@ -213,7 +263,7 @@
                 </div>
 
                 <!-- Section 3: Admission Type (auto) -->
-                <div class="form-section">
+                <div class="form-section" id="admissionTypeSection">
                     <div class="form-section-title">
                         <i class="fas fa-clipboard-check"></i> ประเภทการสมัคร
                     </div>

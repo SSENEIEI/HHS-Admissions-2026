@@ -7,6 +7,7 @@
 
     const API_BASE = 'api/';
     let currentGrade = 'm1';
+    let currentRound = 'ปกติ';
     let allApplicants = [];
     let currentView = 'data'; // 'data' or 'settings'
 
@@ -53,7 +54,7 @@
             if (result.success) {
                 loginOverlay.classList.add('hidden');
                 dashboard.classList.remove('hidden');
-                loadData(currentGrade);
+                loadData(currentGrade, currentRound);
             } else {
                 showLoginError(result.error || 'เข้าสู่ระบบไม่สำเร็จ');
             }
@@ -88,11 +89,12 @@
         settingsTabBtn.classList.remove('active');
         gradeBtn.classList.add('active');
         currentGrade = gradeBtn.dataset.grade;
+        currentRound = gradeBtn.dataset.round || 'ปกติ';
         currentView = 'data';
         searchInput.value = '';
         dataPanel.classList.remove('hidden');
         settingsPanel.classList.add('hidden');
-        loadData(currentGrade);
+        loadData(currentGrade, currentRound);
     }
 
     gradeTabBtns.forEach(btn => {
@@ -119,8 +121,12 @@
                 const s = result.settings;
                 document.getElementById('toggleM1').checked = s.system_open_m1 === '1';
                 document.getElementById('toggleM4').checked = s.system_open_m4 === '1';
+                document.getElementById('toggleM1Talent').checked = s.system_open_m1_talent === '1';
+                document.getElementById('toggleM4Talent').checked = s.system_open_m4_talent === '1';
                 document.getElementById('closeMsgM1').value = s.close_message_m1 || '';
                 document.getElementById('closeMsgM4').value = s.close_message_m4 || '';
+                document.getElementById('closeMsgM1Talent').value = s.close_message_m1_talent || '';
+                document.getElementById('closeMsgM4Talent').value = s.close_message_m4_talent || '';
                 document.getElementById('announcementText').value = s.announcement || '';
                 updateToggleLabels();
             }
@@ -130,12 +136,15 @@
     }
 
     function updateToggleLabels() {
-        const m1On = document.getElementById('toggleM1').checked;
-        const m4On = document.getElementById('toggleM4').checked;
-        document.getElementById('toggleM1Label').textContent = m1On ? 'เปิดรับสมัคร' : 'ปิดรับสมัคร';
-        document.getElementById('toggleM1Label').style.color = m1On ? 'var(--success, #2e7d32)' : 'var(--danger, #c62828)';
-        document.getElementById('toggleM4Label').textContent = m4On ? 'เปิดรับสมัคร' : 'ปิดรับสมัคร';
-        document.getElementById('toggleM4Label').style.color = m4On ? 'var(--success, #2e7d32)' : 'var(--danger, #c62828)';
+        ['M1', 'M4', 'M1Talent', 'M4Talent'].forEach(key => {
+            const el = document.getElementById('toggle' + key);
+            const label = document.getElementById('toggle' + key + 'Label');
+            if (el && label) {
+                const isOn = el.checked;
+                label.textContent = isOn ? 'เปิดรับสมัคร' : 'ปิดรับสมัคร';
+                label.style.color = isOn ? 'var(--success, #2e7d32)' : 'var(--danger, #c62828)';
+            }
+        });
     }
 
     document.querySelectorAll('.system-toggle').forEach(toggle => {
@@ -151,8 +160,12 @@
         const payload = {
             system_open_m1: document.getElementById('toggleM1').checked ? '1' : '0',
             system_open_m4: document.getElementById('toggleM4').checked ? '1' : '0',
+            system_open_m1_talent: document.getElementById('toggleM1Talent').checked ? '1' : '0',
+            system_open_m4_talent: document.getElementById('toggleM4Talent').checked ? '1' : '0',
             close_message_m1: document.getElementById('closeMsgM1').value.trim(),
             close_message_m4: document.getElementById('closeMsgM4').value.trim(),
+            close_message_m1_talent: document.getElementById('closeMsgM1Talent').value.trim(),
+            close_message_m4_talent: document.getElementById('closeMsgM4Talent').value.trim(),
             announcement: document.getElementById('announcementText').value.trim()
         };
 
@@ -180,9 +193,11 @@
     });
 
     // --- Load Data ---
-    async function loadData(grade) {
+    async function loadData(grade, round) {
         try {
-            const res = await fetch(API_BASE + 'applicants.php?grade=' + encodeURIComponent(grade), {
+            let url = API_BASE + 'applicants.php?grade=' + encodeURIComponent(grade);
+            if (round) url += '&round=' + encodeURIComponent(round);
+            const res = await fetch(url, {
                 credentials: 'include'
             });
 
@@ -220,6 +235,18 @@
     function renderTable(data) {
         tableBody.innerHTML = '';
 
+        // Determine extra columns based on current tab
+        const isTalentRound = currentRound === 'ความสามารถพิเศษ';
+        const isM4 = currentGrade === 'm4';
+
+        // Update table header dynamically
+        const thead = document.getElementById('tableHead');
+        let headerHtml = '<tr><th>ลำดับ</th><th>เลขที่สมัคร</th><th>ชื่อ-นามสกุล</th><th>เลขประจำตัวประชาชน</th><th>เบอร์โทร</th>';
+        if (isTalentRound) headerHtml += '<th>ความสามารถพิเศษ</th>';
+        if (isM4) headerHtml += '<th>แผนการเรียน</th>';
+        headerHtml += '<th>ประเภท</th><th>วันที่สมัคร</th><th>จัดการ</th></tr>';
+        thead.innerHTML = headerHtml;
+
         if (data.length === 0) {
             emptyState.classList.remove('hidden');
             document.querySelector('.table-responsive').classList.add('hidden');
@@ -246,12 +273,17 @@
                 ? formatThaiDate(item.created_at)
                 : '-';
 
+            let extraCols = '';
+            if (isTalentRound) extraCols += `<td>${escapeHtml(item.talent_type) || '-'}</td>`;
+            if (isM4) extraCols += `<td>${escapeHtml(item.study_plan) || '-'}</td>`;
+
             tr.innerHTML = `
                 <td>${idx + 1}</td>
                 <td><strong>${escapeHtml(item.application_no)}</strong></td>
                 <td>${escapeHtml(item.prefix)}${escapeHtml(item.first_name)} ${escapeHtml(item.last_name)}</td>
                 <td style="font-family: monospace; font-size: 0.85rem;">${formattedNid}</td>
                 <td>${escapeHtml(formatPhone(item.phone))}</td>
+                ${extraCols}
                 <td><span class="badge-zone ${badgeClass}">${badgeText}</span></td>
                 <td>${createdDate}</td>
                 <td>
@@ -327,6 +359,7 @@
             : '<span class="badge-zone badge-out" style="font-size: 0.9rem; padding: 0.25rem 0.7rem;">นักเรียนนอกเขตบริการ</span>';
 
         const gradeName = item.grade_level === 'm1' ? 'มัธยมศึกษาปีที่ 1' : 'มัธยมศึกษาปีที่ 4';
+        const roundLabel = item.admission_round || 'ปกติ';
 
         const nid = item.national_id;
         const formattedNid = nid
@@ -338,7 +371,7 @@
                 <strong style="font-size: 1.1rem; color: var(--primary-dark);">
                     เลขที่สมัคร: ${escapeHtml(item.application_no)}
                 </strong><br>
-                <span class="text-muted">${gradeName}</span><br>
+                <span class="text-muted">${gradeName} (${escapeHtml(roundLabel)})</span><br>
                 <div class="mt-2">${badgeHtml}</div>
             </div>
 
@@ -402,6 +435,18 @@
                 <i class="fas fa-clipboard-check me-1"></i> ข้อมูลการสมัคร
             </div>
             <div class="detail-row">
+                <span class="detail-label">รอบการสมัคร</span>
+                <span class="detail-value">${escapeHtml(roundLabel)}</span>
+            </div>
+            ${item.talent_type ? `<div class="detail-row">
+                <span class="detail-label">ความสามารถพิเศษ</span>
+                <span class="detail-value">${escapeHtml(item.talent_type)}</span>
+            </div>` : ''}
+            ${item.study_plan ? `<div class="detail-row">
+                <span class="detail-label">แผนการเรียน</span>
+                <span class="detail-value">${escapeHtml(item.study_plan)}</span>
+            </div>` : ''}
+            <div class="detail-row">
                 <span class="detail-label">ประเภทการสมัคร</span>
                 <span class="detail-value">${badgeHtml}</span>
             </div>
@@ -424,12 +469,14 @@
         }
 
         const gradeLabel = currentGrade === 'm1' ? 'ม.1' : 'ม.4';
+        const roundLabel = currentRound === 'ความสามารถพิเศษ' ? 'พิเศษ' : 'ปกติ';
         const headers = [
             'ลำดับ', 'เลขที่สมัคร', 'คำนำหน้า', 'ชื่อ', 'นามสกุล',
             'เลขประจำตัวประชาชน', 'วันเกิด', 'ศาสนา', 'สัญชาติ',
             'บ้านเลขที่', 'หมู่ที่', 'ซอย', 'ถนน',
             'ตำบล', 'อำเภอ', 'จังหวัด', 'รหัสไปรษณีย์',
-            'วันที่ย้ายเข้า', 'เบอร์โทรศัพท์', 'ประเภทการสมัคร', 'วันที่สมัคร'
+            'วันที่ย้ายเข้า', 'เบอร์โทรศัพท์', 'ประเภทการสมัคร',
+            'รอบการสมัคร', 'ความสามารถพิเศษ', 'แผนการเรียน', 'วันที่สมัคร'
         ];
 
         const rows = allApplicants.map((item, idx) => [
@@ -453,6 +500,9 @@
             item.move_in_date || '',
             item.phone || '',
             item.admission_type || '',
+            item.admission_round || '',
+            item.talent_type || '',
+            item.study_plan || '',
             item.created_at || ''
         ]);
 
@@ -465,12 +515,14 @@
             { wch: 18 }, { wch: 12 }, { wch: 10 }, { wch: 10 },
             { wch: 12 }, { wch: 8 }, { wch: 12 }, { wch: 15 },
             { wch: 15 }, { wch: 15 }, { wch: 18 }, { wch: 12 },
-            { wch: 14 }, { wch: 14 }, { wch: 20 }, { wch: 18 }
+            { wch: 14 }, { wch: 14 }, { wch: 20 },
+            { wch: 18 }, { wch: 18 }, { wch: 25 }, { wch: 18 }
         ];
 
         const wb = XLSX.utils.book_new();
-        XLSX.utils.book_append_sheet(wb, ws, 'ผู้สมัคร ' + gradeLabel);
-        XLSX.writeFile(wb, 'รายชื่อผู้สมัคร_' + gradeLabel + '_2569.xlsx');
+        const sheetName = 'ผู้สมัคร ' + gradeLabel + ' ' + roundLabel;
+        XLSX.utils.book_append_sheet(wb, ws, sheetName);
+        XLSX.writeFile(wb, 'รายชื่อผู้สมัคร_' + gradeLabel + '_' + roundLabel + '_2569.xlsx');
     });
 
     // --- Edit Modal ---
@@ -497,6 +549,24 @@
         document.getElementById('editPostalCode').value = item.postal_code || '';
         document.getElementById('editMoveInDate').value = item.move_in_date || '';
         document.getElementById('editAdmissionType').value = item.admission_type || '';
+
+        // Talent type field
+        const talentGroup = document.getElementById('editTalentGroup');
+        if (item.admission_round === 'ความสามารถพิเศษ') {
+            talentGroup.classList.remove('hidden');
+            document.getElementById('editTalentType').value = item.talent_type || '';
+        } else {
+            talentGroup.classList.add('hidden');
+        }
+
+        // Study plan field
+        const studyPlanGroup = document.getElementById('editStudyPlanGroup');
+        if (item.grade_level === 'm4') {
+            studyPlanGroup.classList.remove('hidden');
+            document.getElementById('editStudyPlan').value = item.study_plan || '';
+        } else {
+            studyPlanGroup.classList.add('hidden');
+        }
 
         const modal = new bootstrap.Modal(document.getElementById('editModal'));
         modal.show();
@@ -525,7 +595,9 @@
             district: document.getElementById('editDistrict').value.trim(),
             province: document.getElementById('editProvince').value.trim(),
             postal_code: document.getElementById('editPostalCode').value.trim(),
-            move_in_date: document.getElementById('editMoveInDate').value || null
+            move_in_date: document.getElementById('editMoveInDate').value || null,
+            talent_type: document.getElementById('editTalentType').value || null,
+            study_plan: document.getElementById('editStudyPlan').value || null
         };
 
         if (!payload.first_name || !payload.last_name || !payload.national_id) {
@@ -545,7 +617,7 @@
             const result = await res.json();
             if (result.success) {
                 bootstrap.Modal.getInstance(document.getElementById('editModal')).hide();
-                loadData(currentGrade);
+                loadData(currentGrade, currentRound);
             } else {
                 alert(result.error || 'ไม่สามารถบันทึกได้');
             }
@@ -568,7 +640,7 @@
             });
             const result = await res.json();
             if (result.success) {
-                loadData(currentGrade);
+                loadData(currentGrade, currentRound);
             } else {
                 alert(result.error || 'ไม่สามารถลบได้');
             }
@@ -623,7 +695,7 @@
             const result = await res.json();
             if (result.success) {
                 alert(result.message);
-                if (currentView === 'data') loadData(currentGrade);
+                if (currentView === 'data') loadData(currentGrade, currentRound);
             } else {
                 alert(result.error || 'ไม่สามารถลบได้');
             }
