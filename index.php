@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ระบบรับสมัครนักเรียน — โรงเรียนหัวหิน ปีการศึกษา 2569</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Sarabun:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link href="css/style.css" rel="stylesheet">
+</head>
+<body>
+    <!-- Header -->
+    <header class="hero-header">
+        <div class="container text-center">
+            <div class="school-emblem">
+                <img src="logo.png" alt="Logo" onerror="this.style.display='none';this.parentElement.innerHTML='<i class=\'fas fa-graduation-cap\'></i>';">
+            </div>
+            <h1>โรงเรียนหัวหิน</h1>
+            <h2>ระบบรับสมัครนักเรียน ปีการศึกษา 2569</h2>
+            <p class="subtitle">Hua Hin School — Student Admission System Academic Year 2026</p>
+        </div>
+    </header>
+
+    <!-- Grade Selection -->
+    <main class="container py-5">
+        <div class="text-center mb-5">
+            <h3 class="fw-bold" style="color: var(--primary-dark);">เลือกระดับชั้นที่ต้องการสมัคร</h3>
+            <p class="text-muted">กรุณาเลือกระดับชั้นเพื่อเริ่มกรอกใบสมัคร</p>
+        </div>
+        <div class="row justify-content-center g-4">
+            <div class="col-md-5 col-lg-4">
+                <a href="form.php?grade=m1" class="grade-card">
+                    <div class="card h-100">
+                        <div class="card-body text-center p-5">
+                            <div class="grade-icon">
+                                <i class="fas fa-user-graduate"></i>
+                            </div>
+                            <h4>มัธยมศึกษาปีที่ 1</h4>
+                            <p>Grade 7 (Secondary 1)</p>
+                            <span class="btn btn-primary btn-lg mt-3">
+                                <i class="fas fa-arrow-right me-2"></i>สมัครเรียน
+                            </span>
+                        </div>
+                    </div>
+                </a>
+            </div>
+            <div class="col-md-5 col-lg-4">
+                <a href="form.php?grade=m4" class="grade-card">
+                    <div class="card h-100">
+                        <div class="card-body text-center p-5">
+                            <div class="grade-icon">
+                                <i class="fas fa-user-graduate"></i>
+                            </div>
+                            <h4>มัธยมศึกษาปีที่ 4</h4>
+                            <p>Grade 10 (Secondary 4)</p>
+                            <span class="btn btn-primary btn-lg mt-3">
+                                <i class="fas fa-arrow-right me-2"></i>สมัครเรียน
+                            </span>
+                        </div>
+                    </div>
+                </a>
+            </div>
+        </div>
+
+        <div class="text-center mt-5">
+            <a href="admin.php" class="text-muted" style="font-size: 0.85rem;">
+                <i class="fas fa-lock me-1"></i> เข้าสู่ระบบผู้ดูแล (Admin)
+            </a>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="main-footer">
+        <div class="container text-center">
+            <p class="mb-0">&copy; 2569 โรงเรียนหัวหิน — ระบบรับสมัครนักเรียน</p>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

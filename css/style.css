@@ -1,0 +1,726 @@
+/* ========================================
+   HHS Admissions 2026 — Main Stylesheet
+   Theme: Blue & White Professional
+   ======================================== */
+
+:root {
+    --primary: #1565C0;
+    --primary-dark: #0D47A1;
+    --primary-darker: #0A3D91;
+    --primary-light: #42A5F5;
+    --primary-bg: #E3F2FD;
+    --primary-bg-light: #F1F8FE;
+    --secondary: #1976D2;
+    --accent: #2196F3;
+    --success: #2E7D32;
+    --success-bg: #E8F5E9;
+    --warning: #F57F17;
+    --warning-bg: #FFF8E1;
+    --danger: #C62828;
+    --danger-bg: #FFEBEE;
+    --white: #FFFFFF;
+    --gray-50: #FAFAFA;
+    --gray-100: #F5F5F5;
+    --gray-200: #EEEEEE;
+    --gray-300: #E0E0E0;
+    --gray-400: #BDBDBD;
+    --gray-500: #9E9E9E;
+    --gray-600: #757575;
+    --gray-700: #616161;
+    --gray-800: #424242;
+    --gray-900: #212121;
+    --text: #263238;
+    --text-light: #546E7A;
+    --text-muted: #78909C;
+    --shadow-sm: 0 1px 3px rgba(0,0,0,0.06), 0 1px 2px rgba(0,0,0,0.04);
+    --shadow: 0 2px 8px rgba(0,0,0,0.08), 0 1px 4px rgba(0,0,0,0.04);
+    --shadow-md: 0 4px 16px rgba(0,0,0,0.1), 0 2px 6px rgba(0,0,0,0.05);
+    --shadow-lg: 0 8px 32px rgba(0,0,0,0.12), 0 4px 12px rgba(0,0,0,0.06);
+    --radius: 8px;
+    --radius-lg: 12px;
+    --radius-xl: 16px;
+    --transition: all 0.25s ease;
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+body {
+    font-family: 'Sarabun', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    color: var(--text);
+    background-color: var(--gray-100);
+    line-height: 1.6;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    font-size: 16px;
+}
+
+main { flex: 1; }
+
+a { color: var(--primary); text-decoration: none; }
+a:hover { color: var(--primary-dark); }
+
+/* ===== HERO HEADER ===== */
+.hero-header {
+    background: linear-gradient(135deg, var(--primary-darker) 0%, var(--primary) 40%, var(--primary-light) 100%);
+    color: var(--white);
+    padding: 3rem 0 2.5rem;
+    position: relative;
+    overflow: hidden;
+}
+.hero-header::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    height: 4px;
+    background: linear-gradient(90deg, var(--primary-dark), var(--primary-light), var(--primary-dark));
+}
+.hero-header h1 {
+    font-size: 2.2rem;
+    font-weight: 700;
+    margin-bottom: 0.25rem;
+    letter-spacing: 0.5px;
+}
+.hero-header h2 {
+    font-size: 1.3rem;
+    font-weight: 400;
+    opacity: 0.9;
+}
+.hero-header .subtitle {
+    font-size: 0.95rem;
+    opacity: 0.65;
+    margin-top: 0.25rem;
+}
+
+.school-emblem {
+    width: 90px;
+    height: 90px;
+    background: rgba(255,255,255,0.12);
+    border-radius: 50%;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 1rem;
+    border: 3px solid rgba(255,255,255,0.25);
+    backdrop-filter: blur(4px);
+}
+.school-emblem img {
+    width: 60px;
+    height: 60px;
+    object-fit: contain;
+}
+.school-emblem i {
+    font-size: 2.5rem;
+}
+
+/* ===== GRADE SELECTION CARDS ===== */
+.grade-card {
+    text-decoration: none;
+    color: inherit;
+    display: block;
+    transition: var(--transition);
+}
+.grade-card:hover { transform: translateY(-6px); color: inherit; }
+.grade-card .card {
+    border: 2px solid var(--gray-200);
+    border-radius: var(--radius-xl);
+    box-shadow: var(--shadow);
+    transition: var(--transition);
+    overflow: hidden;
+}
+.grade-card:hover .card {
+    border-color: var(--primary);
+    box-shadow: var(--shadow-lg);
+}
+.grade-card h4 {
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: var(--primary-dark);
+    margin-bottom: 0.25rem;
+}
+.grade-card p {
+    color: var(--text-light);
+    font-size: 1rem;
+}
+.grade-icon {
+    width: 80px;
+    height: 80px;
+    background: var(--primary-bg);
+    color: var(--primary);
+    border-radius: 50%;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 2.2rem;
+    margin-bottom: 1.5rem;
+    transition: var(--transition);
+}
+.grade-card:hover .grade-icon {
+    background: var(--primary);
+    color: var(--white);
+}
+
+/* ===== PAGE HEADER (Sub-pages) ===== */
+.page-header {
+    background: linear-gradient(135deg, var(--primary-darker) 0%, var(--primary) 50%, var(--primary-light) 100%);
+    color: var(--white);
+    padding: 1.5rem 0;
+    position: relative;
+}
+.page-header::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    height: 3px;
+    background: linear-gradient(90deg, var(--primary-dark), var(--primary-light), var(--primary-dark));
+}
+.page-header h1 {
+    font-size: 1.5rem;
+    font-weight: 700;
+    margin: 0;
+}
+.page-header .badge-grade {
+    display: inline-block;
+    background: rgba(255,255,255,0.2);
+    padding: 0.35rem 1rem;
+    border-radius: 20px;
+    font-size: 0.9rem;
+    margin-top: 0.5rem;
+    border: 1px solid rgba(255,255,255,0.3);
+}
+.page-header .school-logo-sm {
+    width: 50px;
+    height: 50px;
+    object-fit: contain;
+    margin-right: 1rem;
+}
+
+/* ===== FORM STYLES ===== */
+.form-container {
+    max-width: 900px;
+    margin: 0 auto;
+}
+.form-section {
+    background: var(--white);
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow);
+    padding: 2rem;
+    margin-bottom: 1.5rem;
+    border: 1px solid var(--gray-200);
+}
+.form-section-title {
+    font-size: 1.15rem;
+    font-weight: 700;
+    color: var(--primary-dark);
+    padding-bottom: 0.75rem;
+    margin-bottom: 1.5rem;
+    border-bottom: 2px solid var(--primary-bg);
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+.form-section-title i {
+    color: var(--primary);
+    font-size: 1.1rem;
+}
+
+.form-label {
+    font-weight: 600;
+    color: var(--text);
+    margin-bottom: 0.3rem;
+    font-size: 0.9rem;
+}
+.form-label .required {
+    color: var(--danger);
+    margin-left: 2px;
+}
+.form-control, .form-select {
+    border: 1.5px solid var(--gray-300);
+    border-radius: var(--radius);
+    padding: 0.55rem 0.85rem;
+    font-size: 0.95rem;
+    transition: var(--transition);
+    font-family: inherit;
+}
+.form-control:focus, .form-select:focus {
+    border-color: var(--primary);
+    box-shadow: 0 0 0 3px rgba(21, 101, 192, 0.12);
+}
+.form-control.is-invalid, .form-select.is-invalid {
+    border-color: var(--danger);
+}
+.form-control:read-only {
+    background-color: var(--gray-50);
+    cursor: default;
+}
+.invalid-feedback { font-size: 0.82rem; }
+
+/* ===== ADMISSION TYPE STATUS ===== */
+.admission-status-card {
+    border-radius: var(--radius-lg);
+    padding: 1.5rem;
+    text-align: center;
+    border: 2px solid;
+    transition: var(--transition);
+}
+.admission-status-card.in-zone {
+    background: var(--success-bg);
+    border-color: var(--success);
+    color: var(--success);
+}
+.admission-status-card.out-zone {
+    background: var(--warning-bg);
+    border-color: var(--warning);
+    color: #E65100;
+}
+.admission-status-card.pending {
+    background: var(--gray-100);
+    border-color: var(--gray-300);
+    color: var(--gray-500);
+}
+.admission-status-card i {
+    font-size: 2rem;
+    margin-bottom: 0.5rem;
+    display: block;
+}
+.admission-status-card .status-label {
+    font-size: 1.15rem;
+    font-weight: 700;
+    display: block;
+}
+.admission-status-card .status-desc {
+    font-size: 0.85rem;
+    opacity: 0.8;
+    margin-top: 0.25rem;
+}
+
+/* ===== SUBMIT BUTTON ===== */
+.btn-submit {
+    background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
+    color: var(--white);
+    border: none;
+    padding: 0.75rem 2.5rem;
+    font-size: 1.1rem;
+    font-weight: 600;
+    border-radius: var(--radius);
+    transition: var(--transition);
+    font-family: inherit;
+    letter-spacing: 0.3px;
+}
+.btn-submit:hover {
+    background: linear-gradient(135deg, var(--primary-dark) 0%, var(--primary-darker) 100%);
+    color: var(--white);
+    transform: translateY(-1px);
+    box-shadow: var(--shadow-md);
+}
+.btn-submit:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+    transform: none;
+}
+
+/* ===== FOOTER ===== */
+.main-footer {
+    background: var(--primary-dark);
+    color: rgba(255,255,255,0.7);
+    padding: 1.2rem 0;
+    font-size: 0.85rem;
+    margin-top: auto;
+}
+
+/* ===== SUCCESS MODAL ===== */
+.success-overlay {
+    position: fixed;
+    top: 0; left: 0; right: 0; bottom: 0;
+    background: rgba(0,0,0,0.5);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 9999;
+    backdrop-filter: blur(4px);
+}
+.success-card {
+    background: var(--white);
+    border-radius: var(--radius-xl);
+    padding: 3rem 2.5rem;
+    text-align: center;
+    max-width: 460px;
+    width: 90%;
+    box-shadow: var(--shadow-lg);
+    animation: slideUp 0.3s ease;
+}
+.success-card .icon-circle {
+    width: 80px;
+    height: 80px;
+    background: var(--success-bg);
+    color: var(--success);
+    border-radius: 50%;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 2.5rem;
+    margin-bottom: 1.5rem;
+}
+.success-card h3 {
+    color: var(--success);
+    font-size: 1.5rem;
+    font-weight: 700;
+    margin-bottom: 0.5rem;
+}
+.success-card .app-no {
+    font-size: 1.3rem;
+    font-weight: 700;
+    color: var(--primary-dark);
+    background: var(--primary-bg);
+    display: inline-block;
+    padding: 0.5rem 1.5rem;
+    border-radius: var(--radius);
+    margin: 1rem 0;
+}
+
+/* ===== ADMIN — LOGIN ===== */
+.login-overlay {
+    position: fixed;
+    top: 0; left: 0; right: 0; bottom: 0;
+    background: linear-gradient(135deg, var(--primary-darker) 0%, var(--primary) 50%, var(--primary-light) 100%);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 9999;
+}
+.login-card {
+    background: var(--white);
+    border-radius: var(--radius-xl);
+    padding: 2.5rem 2rem;
+    max-width: 420px;
+    width: 90%;
+    box-shadow: var(--shadow-lg);
+    animation: slideUp 0.4s ease;
+}
+.login-card h3 {
+    color: var(--primary-dark);
+    font-weight: 700;
+    text-align: center;
+    margin-bottom: 0.25rem;
+}
+.login-card .login-subtitle {
+    text-align: center;
+    color: var(--text-muted);
+    font-size: 0.9rem;
+    margin-bottom: 1.5rem;
+}
+.login-card .login-icon {
+    width: 70px;
+    height: 70px;
+    background: var(--primary-bg);
+    color: var(--primary);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 2rem;
+    margin: 0 auto 1.25rem;
+}
+.login-error {
+    background: var(--danger-bg);
+    color: var(--danger);
+    padding: 0.6rem 1rem;
+    border-radius: var(--radius);
+    font-size: 0.85rem;
+    margin-bottom: 1rem;
+    display: none;
+}
+
+/* ===== ADMIN — DASHBOARD ===== */
+.admin-navbar {
+    background: linear-gradient(135deg, var(--primary-dark), var(--primary));
+    padding: 0;
+    box-shadow: var(--shadow);
+}
+.admin-navbar .navbar-brand {
+    color: var(--white);
+    font-weight: 700;
+    font-size: 1.15rem;
+    padding: 0.8rem 0;
+}
+.admin-navbar .navbar-brand img {
+    width: 36px;
+    height: 36px;
+    object-fit: contain;
+    margin-right: 0.6rem;
+}
+.admin-navbar .btn-logout {
+    color: rgba(255,255,255,0.8);
+    border: 1px solid rgba(255,255,255,0.3);
+    border-radius: var(--radius);
+    padding: 0.35rem 1rem;
+    font-size: 0.85rem;
+    transition: var(--transition);
+}
+.admin-navbar .btn-logout:hover {
+    background: rgba(255,255,255,0.15);
+    color: var(--white);
+}
+
+.admin-tabs {
+    background: var(--white);
+    box-shadow: var(--shadow-sm);
+    border-bottom: 1px solid var(--gray-200);
+}
+.admin-tabs .nav-link {
+    color: var(--text-light);
+    font-weight: 600;
+    padding: 0.9rem 1.5rem;
+    border: none;
+    border-bottom: 3px solid transparent;
+    border-radius: 0;
+    transition: var(--transition);
+    font-size: 0.95rem;
+}
+.admin-tabs .nav-link:hover {
+    color: var(--primary);
+    background: var(--primary-bg-light);
+}
+.admin-tabs .nav-link.active {
+    color: var(--primary);
+    border-bottom-color: var(--primary);
+    background: transparent;
+}
+
+/* ===== STAT CARDS ===== */
+.stat-card {
+    background: var(--white);
+    border-radius: var(--radius-lg);
+    padding: 1.25rem;
+    box-shadow: var(--shadow-sm);
+    border: 1px solid var(--gray-200);
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    transition: var(--transition);
+}
+.stat-card:hover { box-shadow: var(--shadow); }
+.stat-card .stat-icon {
+    width: 50px;
+    height: 50px;
+    border-radius: var(--radius);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.3rem;
+    flex-shrink: 0;
+}
+.stat-card .stat-icon.blue { background: var(--primary-bg); color: var(--primary); }
+.stat-card .stat-icon.green { background: var(--success-bg); color: var(--success); }
+.stat-card .stat-icon.orange { background: var(--warning-bg); color: var(--warning); }
+.stat-card .stat-number {
+    font-size: 1.6rem;
+    font-weight: 700;
+    color: var(--text);
+    line-height: 1.2;
+}
+.stat-card .stat-label {
+    font-size: 0.8rem;
+    color: var(--text-muted);
+    font-weight: 500;
+}
+
+/* ===== DATA TABLE ===== */
+.table-container {
+    background: var(--white);
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-sm);
+    border: 1px solid var(--gray-200);
+    overflow: hidden;
+}
+.table-toolbar {
+    padding: 1rem 1.25rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    flex-wrap: wrap;
+    border-bottom: 1px solid var(--gray-200);
+}
+.table-toolbar .search-box {
+    max-width: 320px;
+    position: relative;
+}
+.table-toolbar .search-box input {
+    padding-left: 2.5rem;
+    border: 1.5px solid var(--gray-300);
+    border-radius: var(--radius);
+    height: 38px;
+    font-size: 0.9rem;
+}
+.table-toolbar .search-box i {
+    position: absolute;
+    left: 0.85rem;
+    top: 50%;
+    transform: translateY(-50%);
+    color: var(--gray-400);
+}
+.btn-export {
+    background: var(--success);
+    color: var(--white);
+    border: none;
+    padding: 0.45rem 1.2rem;
+    border-radius: var(--radius);
+    font-size: 0.88rem;
+    font-weight: 600;
+    transition: var(--transition);
+    font-family: inherit;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+}
+.btn-export:hover {
+    background: #1B5E20;
+    color: var(--white);
+}
+
+.data-table {
+    width: 100%;
+    font-size: 0.88rem;
+    margin: 0;
+}
+.data-table thead {
+    background: var(--gray-50);
+}
+.data-table thead th {
+    font-weight: 700;
+    color: var(--text);
+    padding: 0.75rem 1rem;
+    border-bottom: 2px solid var(--gray-200);
+    white-space: nowrap;
+    font-size: 0.82rem;
+    text-transform: uppercase;
+    letter-spacing: 0.3px;
+}
+.data-table tbody td {
+    padding: 0.7rem 1rem;
+    border-bottom: 1px solid var(--gray-100);
+    vertical-align: middle;
+}
+.data-table tbody tr:hover {
+    background: var(--primary-bg-light);
+}
+.data-table .badge-zone {
+    padding: 0.25rem 0.7rem;
+    border-radius: 20px;
+    font-size: 0.75rem;
+    font-weight: 600;
+}
+.data-table .badge-in { background: var(--success-bg); color: var(--success); }
+.data-table .badge-out { background: var(--warning-bg); color: #E65100; }
+.btn-view {
+    background: var(--primary-bg);
+    color: var(--primary);
+    border: none;
+    width: 32px;
+    height: 32px;
+    border-radius: var(--radius);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    transition: var(--transition);
+    cursor: pointer;
+}
+.btn-view:hover {
+    background: var(--primary);
+    color: var(--white);
+}
+
+.empty-state {
+    text-align: center;
+    padding: 3rem 1rem;
+    color: var(--text-muted);
+}
+.empty-state i {
+    font-size: 3rem;
+    color: var(--gray-300);
+    display: block;
+    margin-bottom: 1rem;
+}
+
+/* ===== DETAIL MODAL ===== */
+.detail-section-title {
+    font-size: 0.9rem;
+    font-weight: 700;
+    color: var(--primary);
+    padding-bottom: 0.4rem;
+    margin: 1.25rem 0 0.75rem;
+    border-bottom: 2px solid var(--primary-bg);
+}
+.detail-section-title:first-child { margin-top: 0; }
+.detail-row {
+    display: flex;
+    padding: 0.3rem 0;
+    font-size: 0.9rem;
+}
+.detail-label {
+    flex: 0 0 180px;
+    color: var(--text-light);
+    font-weight: 500;
+}
+.detail-value {
+    flex: 1;
+    font-weight: 600;
+    color: var(--text);
+}
+
+/* ===== ANIMATIONS ===== */
+@keyframes slideUp {
+    from { opacity: 0; transform: translateY(24px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+@keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+/* ===== RESPONSIVE ===== */
+@media (max-width: 768px) {
+    .hero-header { padding: 2rem 0 1.5rem; }
+    .hero-header h1 { font-size: 1.6rem; }
+    .hero-header h2 { font-size: 1.1rem; }
+    .school-emblem { width: 70px; height: 70px; }
+    .school-emblem img { width: 45px; height: 45px; }
+    .school-emblem i { font-size: 2rem; }
+
+    .form-section { padding: 1.25rem; }
+    .form-section-title { font-size: 1rem; }
+
+    .grade-card .card-body { padding: 2rem 1rem !important; }
+    .grade-card h4 { font-size: 1.25rem; }
+
+    .table-toolbar {
+        flex-direction: column;
+        align-items: stretch;
+    }
+    .table-toolbar .search-box { max-width: 100%; }
+
+    .stat-card { padding: 1rem; }
+    .stat-card .stat-number { font-size: 1.3rem; }
+
+    .detail-row { flex-direction: column; }
+    .detail-label { flex: none; margin-bottom: 0.1rem; }
+
+    .admin-tabs .nav-link { padding: 0.7rem 1rem; font-size: 0.88rem; }
+
+    .page-header .school-logo-sm { width: 36px; height: 36px; }
+}
+
+@media (max-width: 576px) {
+    .hero-header h1 { font-size: 1.35rem; }
+    .form-section { padding: 1rem; margin-bottom: 1rem; }
+    .btn-submit { width: 100%; }
+}
+
+/* ===== UTILITY ===== */
+.hidden { display: none !important; }
+.spinner-border-sm { width: 1rem; height: 1rem; border-width: 0.15em; }
