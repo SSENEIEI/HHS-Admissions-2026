@@ -10,6 +10,7 @@
     <link href="css/style.css" rel="stylesheet">
 </head>
 <body>
+
     <!-- Header -->
     <header class="hero-header">
         <div class="container text-center">
@@ -24,6 +25,16 @@
 
     <!-- Grade Selection -->
     <main class="container py-5">
+        <!-- Announcement Marquee -->
+        <div class="announcement-bar hidden mb-4" id="announcementBar">
+            <div class="announcement-inner">
+                <span class="announcement-badge"><i class="fas fa-circle"></i> ประกาศ</span>
+                <div class="marquee-wrapper">
+                    <span class="marquee-text" id="announcementText"></span>
+                </div>
+            </div>
+        </div>
+
         <div class="text-center mb-5">
             <h3 class="fw-bold" style="color: var(--primary-dark);">เลือกระดับชั้นที่ต้องการสมัคร</h3>
             <p class="text-muted">กรุณาเลือกระดับชั้นเพื่อเริ่มกรอกใบสมัคร</p>
@@ -78,5 +89,20 @@
     </footer>
 
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+    (function() {
+        fetch('api/settings.php')
+            .then(r => r.json())
+            .then(result => {
+                if (result.success && result.settings.announcement && result.settings.announcement.trim()) {
+                    const bar = document.getElementById('announcementBar');
+                    const txt = document.getElementById('announcementText');
+                    txt.textContent = result.settings.announcement;
+                    bar.classList.remove('hidden');
+                }
+            })
+            .catch(() => {});
+    })();
+    </script>
 </body>
 </html>

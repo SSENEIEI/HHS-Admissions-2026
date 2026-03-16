@@ -9,6 +9,17 @@ if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
 
 $data = json_decode(file_get_contents('php://input'), true);
 
+// --- Check if system is open ---
+$gradeKey = 'system_open_' . ($data['grade_level'] ?? '');
+$stmt = $pdo->prepare("SELECT setting_value FROM system_settings WHERE setting_key = ?");
+$stmt->execute([$gradeKey]);
+$isOpen = $stmt->fetchColumn();
+if ($isOpen === '0') {
+    http_response_code(403);
+    echo json_encode(['success' => false, 'error' => 'ระบบปิดรับสมัครแล้ว']);
+    exit;
+}
+
 // --- Validation ---
 $required = [
     'grade_level' => 'ระดับชั้น',

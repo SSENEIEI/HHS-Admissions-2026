@@ -18,6 +18,33 @@
     document.getElementById('gradeText').textContent =
         grade === 'm1' ? 'มัธยมศึกษาปีที่ 1' : 'มัธยมศึกษาปีที่ 4';
 
+    // --- Check system status ---
+    (async function checkSystemStatus() {
+        try {
+            const res = await fetch('api/settings.php');
+            const result = await res.json();
+            if (result.success) {
+                const key = 'system_open_' + grade;
+                const msgKey = 'close_message_' + grade;
+                if (result.settings[key] === '0') {
+                    const msg = result.settings[msgKey] || 'ระบบปิดรับสมัครแล้ว';
+                    document.querySelector('main').innerHTML = `
+                        <div class="container py-5">
+                            <div class="card-section text-center py-5">
+                                <i class="fas fa-lock" style="font-size: 4rem; color: var(--gray-400); margin-bottom: 1rem;"></i>
+                                <h3 class="fw-bold mb-3" style="color: var(--primary-dark);">ปิดรับสมัครแล้ว</h3>
+                                <p class="text-muted mb-4" style="font-size: 1.1rem;">${msg}</p>
+                                <a href="index.php" class="btn btn-primary">
+                                    <i class="fas fa-arrow-left me-2"></i> กลับหน้าหลัก
+                                </a>
+                            </div>
+                        </div>
+                    `;
+                }
+            }
+        } catch (e) { /* allow form to work if settings unreachable */ }
+    })();
+
     // --- Populate Province Dropdown ---
     const provinceSelect = document.getElementById('province');
     const districtSelect = document.getElementById('district');

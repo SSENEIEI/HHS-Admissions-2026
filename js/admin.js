@@ -8,6 +8,7 @@
     const API_BASE = 'api/';
     let currentGrade = 'm1';
     let allApplicants = [];
+    let currentView = 'data'; // 'data' or 'settings'
 
     // --- DOM Elements ---
     const loginOverlay = document.getElementById('loginOverlay');
@@ -20,6 +21,8 @@
     const tableBody = document.getElementById('tableBody');
     const emptyState = document.getElementById('emptyState');
     const exportBtn = document.getElementById('exportBtn');
+    const settingsPanel = document.getElementById('settingsPanel');
+    const dataPanel = document.getElementById('dataPanel');
 
     // --- Login ---
     loginForm.addEventListener('submit', async function (e) {
@@ -77,14 +80,103 @@
     });
 
     // --- Tab Switching ---
-    document.querySelectorAll('#gradeTabs .nav-link').forEach(btn => {
+    const gradeTabBtns = document.querySelectorAll('#gradeTabs .nav-link[data-grade]');
+    const settingsTabBtn = document.getElementById('settingsTabBtn');
+
+    function switchToData(gradeBtn) {
+        gradeTabBtns.forEach(b => b.classList.remove('active'));
+        settingsTabBtn.classList.remove('active');
+        gradeBtn.classList.add('active');
+        currentGrade = gradeBtn.dataset.grade;
+        currentView = 'data';
+        searchInput.value = '';
+        dataPanel.classList.remove('hidden');
+        settingsPanel.classList.add('hidden');
+        loadData(currentGrade);
+    }
+
+    gradeTabBtns.forEach(btn => {
         btn.addEventListener('click', function () {
-            document.querySelectorAll('#gradeTabs .nav-link').forEach(b => b.classList.remove('active'));
-            this.classList.add('active');
-            currentGrade = this.dataset.grade;
-            searchInput.value = '';
-            loadData(currentGrade);
+            switchToData(this);
         });
+    });
+
+    // --- Settings Tab ---
+    settingsTabBtn.addEventListener('click', function () {
+        gradeTabBtns.forEach(b => b.classList.remove('active'));
+        settingsTabBtn.classList.add('active');
+        currentView = 'settings';
+        dataPanel.classList.add('hidden');
+        settingsPanel.classList.remove('hidden');
+        loadSettings();
+    });
+
+    async function loadSettings() {
+        try {
+            const res = await fetch(API_BASE + 'settings.php', { credentials: 'include' });
+            const result = await res.json();
+            if (result.success) {
+                const s = result.settings;
+                document.getElementById('toggleM1').checked = s.system_open_m1 === '1';
+                document.getElementById('toggleM4').checked = s.system_open_m4 === '1';
+                document.getElementById('closeMsgM1').value = s.close_message_m1 || '';
+                document.getElementById('closeMsgM4').value = s.close_message_m4 || '';
+                document.getElementById('announcementText').value = s.announcement || '';
+                updateToggleLabels();
+            }
+        } catch (err) {
+            console.error('Failed to load settings', err);
+        }
+    }
+
+    function updateToggleLabels() {
+        const m1On = document.getElementById('toggleM1').checked;
+        const m4On = document.getElementById('toggleM4').checked;
+        document.getElementById('toggleM1Label').textContent = m1On ? 'เปิดรับสมัคร' : 'ปิดรับสมัคร';
+        document.getElementById('toggleM1Label').style.color = m1On ? 'var(--success, #2e7d32)' : 'var(--danger, #c62828)';
+        document.getElementById('toggleM4Label').textContent = m4On ? 'เปิดรับสมัคร' : 'ปิดรับสมัคร';
+        document.getElementById('toggleM4Label').style.color = m4On ? 'var(--success, #2e7d32)' : 'var(--danger, #c62828)';
+    }
+
+    document.querySelectorAll('.system-toggle').forEach(toggle => {
+        toggle.addEventListener('change', updateToggleLabels);
+    });
+
+    // --- Save Settings ---
+    document.getElementById('saveSettingsBtn').addEventListener('click', async function () {
+        const btn = this;
+        btn.disabled = true;
+        btn.innerHTML = '<span class="spinner-border spinner-border-sm me-2"></span> กำลังบันทึก...';
+
+        const payload = {
+            system_open_m1: document.getElementById('toggleM1').checked ? '1' : '0',
+            system_open_m4: document.getElementById('toggleM4').checked ? '1' : '0',
+            close_message_m1: document.getElementById('closeMsgM1').value.trim(),
+            close_message_m4: document.getElementById('closeMsgM4').value.trim(),
+            announcement: document.getElementById('announcementText').value.trim()
+        };
+
+        try {
+            const res = await fetch(API_BASE + 'settings.php', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                credentials: 'include',
+                body: JSON.stringify(payload)
+            });
+            const result = await res.json();
+            if (result.success) {
+                const msg = document.getElementById('settingsSaveMsg');
+                msg.classList.remove('hidden');
+                setTimeout(() => msg.classList.add('hidden'), 3000);
+            } else {
+                alert(result.error || 'ไม่สามารถบันทึกได้');
+            }
+        } catch (err) {
+            alert('ไม่สามารถเชื่อมต่อเซิร์ฟเวอร์ได้');
+        } finally {
+            btn.disabled = false;
+            btn.innerHTML = '<i class="fas fa-save me-2"></i> บันทึกการตั้งค่า';
+        }
     });
 
     // --- Load Data ---

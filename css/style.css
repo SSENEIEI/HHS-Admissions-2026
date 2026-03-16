@@ -60,6 +60,86 @@ main { flex: 1; }
 a { color: var(--primary); text-decoration: none; }
 a:hover { color: var(--primary-dark); }
 
+/* ===== ANNOUNCEMENT MARQUEE ===== */
+.announcement-bar {
+    background: linear-gradient(135deg, #1565C0 0%, #1976D2 40%, #2196F3 100%);
+    border-radius: var(--radius-lg);
+    padding: 0;
+    overflow: hidden;
+    box-shadow: 0 4px 15px rgba(21, 101, 192, 0.3);
+    position: relative;
+}
+.announcement-bar::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0; bottom: 0;
+    background: repeating-linear-gradient(
+        -45deg,
+        transparent,
+        transparent 10px,
+        rgba(255,255,255,0.03) 10px,
+        rgba(255,255,255,0.03) 20px
+    );
+    pointer-events: none;
+}
+.announcement-inner {
+    display: flex;
+    align-items: center;
+    padding: 0.75rem 1.25rem;
+    position: relative;
+    z-index: 1;
+}
+.announcement-badge {
+    background: rgba(255,255,255,0.2);
+    backdrop-filter: blur(4px);
+    color: white;
+    padding: 0.35rem 0.9rem;
+    border-radius: 2rem;
+    font-size: 0.78rem;
+    font-weight: 700;
+    letter-spacing: 0.5px;
+    text-transform: uppercase;
+    white-space: nowrap;
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+    flex-shrink: 0;
+    margin-right: 1rem;
+    border: 1px solid rgba(255,255,255,0.3);
+}
+.announcement-badge i {
+    font-size: 0.7rem;
+    animation: pulse-icon 2s ease-in-out infinite;
+}
+@keyframes pulse-icon {
+    0%, 100% { opacity: 1; transform: scale(1); }
+    50% { opacity: 0.6; transform: scale(1.2); }
+}
+.marquee-wrapper {
+    overflow: hidden;
+    flex: 1;
+    position: relative;
+    mask-image: linear-gradient(90deg, transparent, black 3%, black 97%, transparent);
+    -webkit-mask-image: linear-gradient(90deg, transparent, black 3%, black 97%, transparent);
+}
+.marquee-text {
+    display: inline-block;
+    white-space: nowrap;
+    font-weight: 600;
+    color: white;
+    font-size: 0.95rem;
+    animation: marquee-scroll 20s linear infinite;
+    padding-left: 100%;
+    text-shadow: 0 1px 2px rgba(0,0,0,0.15);
+}
+@keyframes marquee-scroll {
+    0%   { transform: translateX(0); }
+    100% { transform: translateX(-100%); }
+}
+.marquee-wrapper:hover .marquee-text {
+    animation-play-state: paused;
+}
+
 /* ===== HERO HEADER ===== */
 .hero-header {
     background: linear-gradient(135deg, var(--primary-darker) 0%, var(--primary) 40%, var(--primary-light) 100%);

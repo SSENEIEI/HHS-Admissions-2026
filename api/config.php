@@ -61,6 +61,21 @@ try {
         INDEX idx_date (created_at)
     ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci");
 
+    // Auto-create system_settings table
+    $pdo->exec("CREATE TABLE IF NOT EXISTS system_settings (
+        setting_key VARCHAR(50) PRIMARY KEY,
+        setting_value TEXT NOT NULL,
+        updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP
+    ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci");
+
+    // Insert default settings if not exist
+    $pdo->exec("INSERT IGNORE INTO system_settings (setting_key, setting_value) VALUES
+        ('system_open_m1', '1'),
+        ('system_open_m4', '1'),
+        ('close_message_m1', 'ขณะนี้ระบบรับสมัครนักเรียนชั้น ม.1 ปิดรับสมัครแล้ว'),
+        ('close_message_m4', 'ขณะนี้ระบบรับสมัครนักเรียนชั้น ม.4 ปิดรับสมัครแล้ว'),
+        ('announcement', 'โรงเรียนหัวหินเปิดรับสมัครนักเรียนระดับชั้น ม.1 และ ม.4 ภายในวันที่ 18 มีนาคม ถึง 29 มีนาคม พ.ศ. 2569')");
+
 } catch (PDOException $e) {
     http_response_code(500);
     echo json_encode(['success' => false, 'error' => 'Database connection failed']);

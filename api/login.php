@@ -13,7 +13,7 @@ $data = json_decode(file_get_contents('php://input'), true);
 $username = $data['username'] ?? '';
 $password = $data['password'] ?? '';
 
-if ($username === 'admin' && $password === '12345') {
+if ($username === 'admin' && $password === 'admin') {
     $_SESSION['admin_logged_in'] = true;
     $_SESSION['admin_user'] = 'admin';
     echo json_encode(['success' => true, 'message' => 'เข้าสู่ระบบสำเร็จ']);
