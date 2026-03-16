@@ -131,20 +131,31 @@ if ($stmt->fetch()) {
 }
 
 // Generate application number
-$gradePrefix = $data['grade_level'] === 'm1' ? 'M1' : 'M4';
-$yearStr = '2569';
+// ม.1 ในเขต = 11xxxx, ม.1 นอกเขต = 12xxxx, ม.4 = 41xxxx
+if ($data['grade_level'] === 'm1') {
+    $isInZone = $admissionType === 'ในเขตบริการ';
+    $prefix = $isInZone ? '11' : '12';
+} else {
+    $prefix = '41';
+}
 
-$stmt = $pdo->prepare("SELECT COUNT(*) as cnt FROM applicants WHERE grade_level = ?");
-$stmt->execute([$data['grade_level']]);
-$count = $stmt->fetch()['cnt'] + 1;
-$applicationNo = $gradePrefix . '-' . $yearStr . '-' . str_pad($count, 4, '0', STR_PAD_LEFT);
+$stmt = $pdo->prepare("SELECT application_no FROM applicants WHERE application_no LIKE ? ORDER BY application_no DESC LIMIT 1");
+$stmt->execute([$prefix . '%']);
+$last = $stmt->fetchColumn();
+if ($last) {
+    $lastNum = intval(substr($last, 2));
+    $nextNum = $lastNum + 1;
+} else {
+    $nextNum = 1;
+}
+$applicationNo = $prefix . str_pad($nextNum, 4, '0', STR_PAD_LEFT);
 
 // Ensure unique application_no (handle race condition)
 $stmt = $pdo->prepare("SELECT id FROM applicants WHERE application_no = ?");
 $stmt->execute([$applicationNo]);
 while ($stmt->fetch()) {
-    $count++;
-    $applicationNo = $gradePrefix . '-' . $yearStr . '-' . str_pad($count, 4, '0', STR_PAD_LEFT);
+    $nextNum++;
+    $applicationNo = $prefix . str_pad($nextNum, 4, '0', STR_PAD_LEFT);
     $stmt->execute([$applicationNo]);
 }
 
