@@ -56,7 +56,7 @@
                     ระบบผู้ดูแล — โรงเรียนหัวหิน
                 </span>
                 <button class="btn btn-logout" id="logoutBtn">
-                    <i class="fas fa-sign-out-alt me-1"></i> ออกจากระบบ
+                    <i class="fas fa-sign-out-alt me-1"></i><span> ออกจากระบบ</span>
                 </button>
             </div>
         </nav>
