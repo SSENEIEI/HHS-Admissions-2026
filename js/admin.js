@@ -248,7 +248,7 @@
         const thead = document.getElementById('tableHead');
         let headerHtml = '<tr><th>ลำดับ</th><th>เลขที่สมัคร</th><th>ชื่อ-นามสกุล</th><th>เลขประจำตัวประชาชน</th><th>เบอร์โทร</th>';
         if (isTalentRound) headerHtml += '<th>ความสามารถพิเศษ</th>';
-        headerHtml += '<th>แผนการเรียน</th>';
+        if (isM4) headerHtml += '<th>แผนการเรียน</th>';
         if (!isM4) headerHtml += '<th>ประเภท</th>';
         headerHtml += '<th>วันที่สมัคร</th><th>จัดการ</th></tr>';
         thead.innerHTML = headerHtml;
@@ -281,7 +281,7 @@
 
             let extraCols = '';
             if (isTalentRound) extraCols += `<td>${escapeHtml(item.talent_type) || '-'}</td>`;
-            extraCols += `<td>${escapeHtml(item.study_plan) || '-'}</td>`;
+            if (isM4) extraCols += `<td>${escapeHtml(item.study_plan) || '-'}</td>`;
 
             let zoneTd = '';
             if (!isM4) {
@@ -437,10 +437,10 @@
                 <span class="detail-label">รหัสไปรษณีย์</span>
                 <span class="detail-value">${escapeHtml(item.postal_code) || '-'}</span>
             </div>
-            <div class="detail-row">
+            ${item.grade_level !== 'm4' ? `<div class="detail-row">
                 <span class="detail-label">วันที่ย้ายเข้า</span>
                 <span class="detail-value">${item.move_in_date ? formatThaiDate(item.move_in_date) : '-'}</span>
-            </div>
+            </div>` : ''}
 
             <div class="detail-section-title">
                 <i class="fas fa-clipboard-check me-1"></i> ข้อมูลการสมัคร
@@ -481,12 +481,16 @@
 
         const gradeLabel = currentGrade === 'm1' ? 'ม.1' : 'ม.4';
         const roundLabel = currentRound === 'ความสามารถพิเศษ' ? 'พิเศษ' : 'ปกติ';
+        const isM4 = currentGrade === 'm4';
+
         const headers = [
             'ลำดับ', 'เลขที่สมัคร', 'คำนำหน้า', 'ชื่อ', 'นามสกุล',
             'เลขประจำตัวประชาชน', 'วันเกิด', 'ศาสนา', 'สัญชาติ',
             'บ้านเลขที่', 'หมู่ที่', 'ซอย', 'ถนน',
             'ตำบล', 'อำเภอ', 'จังหวัด', 'รหัสไปรษณีย์',
-            'วันที่ย้ายเข้า', 'เบอร์โทรศัพท์', 'ประเภทการสมัคร',
+            ...(isM4 ? [] : ['วันที่ย้ายเข้า']),
+            'เบอร์โทรศัพท์',
+            ...(isM4 ? [] : ['ประเภทการสมัคร']),
             'รอบการสมัคร', 'ความสามารถพิเศษ', 'แผนการเรียน', 'วันที่สมัคร'
         ];
 
@@ -508,9 +512,9 @@
             item.district || '',
             item.province || '',
             item.postal_code || '',
-            item.move_in_date || '',
+            ...(isM4 ? [] : [item.move_in_date || '']),
             item.phone || '',
-            item.admission_type || '',
+            ...(isM4 ? [] : [item.admission_type || '']),
             item.admission_round || '',
             item.talent_type || '',
             item.study_plan || '',
@@ -521,14 +525,17 @@
         const ws = XLSX.utils.aoa_to_sheet(wsData);
 
         // Set column widths
-        ws['!cols'] = [
+        const colWidths = [
             { wch: 6 }, { wch: 18 }, { wch: 12 }, { wch: 15 }, { wch: 18 },
             { wch: 18 }, { wch: 12 }, { wch: 10 }, { wch: 10 },
             { wch: 12 }, { wch: 8 }, { wch: 12 }, { wch: 15 },
             { wch: 15 }, { wch: 15 }, { wch: 18 }, { wch: 12 },
-            { wch: 14 }, { wch: 14 }, { wch: 20 },
+            ...(isM4 ? [] : [{ wch: 14 }]),
+            { wch: 14 },
+            ...(isM4 ? [] : [{ wch: 20 }]),
             { wch: 18 }, { wch: 18 }, { wch: 25 }, { wch: 18 }
         ];
+        ws['!cols'] = colWidths;
 
         const wb = XLSX.utils.book_new();
         const sheetName = 'ผู้สมัคร ' + gradeLabel + ' ' + roundLabel;

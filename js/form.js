@@ -313,6 +313,16 @@
             );
         }
 
+        // Talent type required for talent round
+        if (round === 'talent') {
+            requiredFields.push({ id: 'talentType', type: 'select' });
+        }
+
+        // Study plan required for ม.4
+        if (grade === 'm4') {
+            requiredFields.push({ id: 'studyPlan', type: 'select' });
+        }
+
         requiredFields.forEach(f => {
             const el = document.getElementById(f.id);
             if (!el.value || el.value.trim() === '') {
