@@ -10,23 +10,51 @@ if ($_SERVER['REQUEST_METHOD'] === 'OPTIONS') {
     exit;
 }
 
-$host = 'localhost';
-$dbname = 'hhs_admissions_2026';
-$username = 'root';
-$password = '';
+// Load .env file if exists (local dev)
+$envFile = __DIR__ . '/../.env';
+if (file_exists($envFile)) {
+    foreach (file($envFile, FILE_IGNORE_NEW_LINES | FILE_SKIP_EMPTY_LINES) as $line) {
+        if (strpos(trim($line), '#') === 0) continue;
+        if (strpos($line, '=') !== false) {
+            [$key, $val] = explode('=', $line, 2);
+            $_ENV[trim($key)] = trim($val);
+        }
+    }
+}
+
+$host     = $_ENV['DB_HOST'] ?? 'localhost';
+$port     = $_ENV['DB_PORT'] ?? '3306';
+$dbname   = $_ENV['DB_NAME'] ?? 'hhs_admissions_2026';
+$username = $_ENV['DB_USER'] ?? 'root';
+$password = $_ENV['DB_PASS'] ?? '';
+$useSSL   = ($_ENV['DB_SSL'] ?? 'false') === 'true';
 
 try {
-    // Auto-create database if it doesn't exist
-    $pdo = new PDO(
-        "mysql:host=$host;charset=utf8mb4",
-        $username,
-        $password,
-        [
-            PDO::ATTR_ERRMODE => PDO::ERRMODE_EXCEPTION,
-            PDO::ATTR_DEFAULT_FETCH_MODE => PDO::FETCH_ASSOC,
-            PDO::ATTR_EMULATE_PREPARES => false,
-        ]
-    );
+    $dsn = "mysql:host=$host;port=$port;charset=utf8mb4";
+    $options = [
+        PDO::ATTR_ERRMODE => PDO::ERRMODE_EXCEPTION,
+        PDO::ATTR_DEFAULT_FETCH_MODE => PDO::FETCH_ASSOC,
+        PDO::ATTR_EMULATE_PREPARES => false,
+    ];
+
+    if ($useSSL) {
+        $caPaths = [
+            '/etc/ssl/certs/ca-certificates.crt',
+            '/etc/pki/tls/certs/ca-bundle.crt',
+            '/etc/ssl/cert.pem',
+            '/usr/local/etc/openssl/cert.pem',
+            '/usr/local/etc/openssl@3/cert.pem',
+        ];
+        foreach ($caPaths as $p) {
+            if (file_exists($p)) {
+                $options[PDO::MYSQL_ATTR_SSL_CA] = $p;
+                break;
+            }
+        }
+        $options[PDO::MYSQL_ATTR_SSL_VERIFY_SERVER_CERT] = true;
+    }
+
+    $pdo = new PDO($dsn, $username, $password, $options);
 
     $pdo->exec("CREATE DATABASE IF NOT EXISTS `$dbname`
                  CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci");
@@ -75,6 +103,13 @@ try {
         ('close_message_m1', 'ขณะนี้ระบบรับสมัครนักเรียนชั้น ม.1 ปิดรับสมัครแล้ว'),
         ('close_message_m4', 'ขณะนี้ระบบรับสมัครนักเรียนชั้น ม.4 ปิดรับสมัครแล้ว'),
         ('announcement', 'โรงเรียนหัวหินเปิดรับสมัครนักเรียนระดับชั้น ม.1 และ ม.4 ภายในวันที่ 18 มีนาคม ถึง 29 มีนาคม พ.ศ. 2569')");
+
+    // Insert default admin password (hashed) if not exist
+    $checkPw = $pdo->query("SELECT 1 FROM system_settings WHERE setting_key = 'admin_password'");
+    if ($checkPw->rowCount() === 0) {
+        $stmt = $pdo->prepare("INSERT INTO system_settings (setting_key, setting_value) VALUES ('admin_password', ?)");
+        $stmt->execute([password_hash('admin', PASSWORD_DEFAULT)]);
+    }
 
 } catch (PDOException $e) {
     http_response_code(500);

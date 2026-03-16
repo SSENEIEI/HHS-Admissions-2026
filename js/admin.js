@@ -258,16 +258,44 @@
                     <button class="btn-view" title="ดูรายละเอียด" data-id="${item.id}">
                         <i class="fas fa-eye"></i>
                     </button>
+                    <button class="btn-view" title="แก้ไข" data-edit-id="${item.id}" style="color: var(--primary);">
+                        <i class="fas fa-pencil-alt"></i>
+                    </button>
+                    <button class="btn-view" title="ลบ" data-delete-id="${item.id}" style="color: #c62828;">
+                        <i class="fas fa-trash-alt"></i>
+                    </button>
                 </td>
             `;
             tableBody.appendChild(tr);
         });
 
         // Attach view handlers
-        tableBody.querySelectorAll('.btn-view').forEach(btn => {
+        tableBody.querySelectorAll('.btn-view[data-id]').forEach(btn => {
             btn.addEventListener('click', function () {
                 const id = parseInt(this.dataset.id);
                 showDetail(id);
+            });
+        });
+
+        // Attach edit handlers
+        tableBody.querySelectorAll('[data-edit-id]').forEach(btn => {
+            btn.addEventListener('click', function () {
+                const id = parseInt(this.dataset.editId);
+                showEditModal(id);
+            });
+        });
+
+        // Attach delete handlers
+        tableBody.querySelectorAll('[data-delete-id]').forEach(btn => {
+            btn.addEventListener('click', function () {
+                const id = parseInt(this.dataset.deleteId);
+                const item = allApplicants.find(a => a.id === id || a.id === String(id));
+                if (!item) return;
+                showDeleteConfirm(
+                    `คุณต้องการลบข้อมูลของ <strong>${escapeHtml(item.prefix)}${escapeHtml(item.first_name)} ${escapeHtml(item.last_name)}</strong> (${escapeHtml(item.application_no)}) หรือไม่?`,
+                    false,
+                    () => deleteSingleApplicant(id)
+                );
             });
         });
     }
@@ -295,8 +323,8 @@
 
         const isInZone = item.admission_type && item.admission_type.indexOf('ในเขต') !== -1;
         const badgeHtml = isInZone
-            ? '<span class="badge-zone badge-in" style="font-size: 0.9rem; padding: 0.3rem 1rem;">นักเรียนในเขตบริการ</span>'
-            : '<span class="badge-zone badge-out" style="font-size: 0.9rem; padding: 0.3rem 1rem;">นักเรียนนอกเขตบริการ</span>';
+            ? '<span class="badge-zone badge-in" style="font-size: 0.9rem; padding: 0.25rem 0.7rem;">นักเรียนในเขตบริการ</span>'
+            : '<span class="badge-zone badge-out" style="font-size: 0.9rem; padding: 0.25rem 0.7rem;">นักเรียนนอกเขตบริการ</span>';
 
         const gradeName = item.grade_level === 'm1' ? 'มัธยมศึกษาปีที่ 1' : 'มัธยมศึกษาปีที่ 4';
 
@@ -443,6 +471,226 @@
         const wb = XLSX.utils.book_new();
         XLSX.utils.book_append_sheet(wb, ws, 'ผู้สมัคร ' + gradeLabel);
         XLSX.writeFile(wb, 'รายชื่อผู้สมัคร_' + gradeLabel + '_2569.xlsx');
+    });
+
+    // --- Edit Modal ---
+    function showEditModal(id) {
+        const item = allApplicants.find(a => a.id === id || a.id === String(id));
+        if (!item) return;
+
+        document.getElementById('editId').value = item.id;
+        document.getElementById('editPrefix').value = item.prefix || '';
+        document.getElementById('editFirstName').value = item.first_name || '';
+        document.getElementById('editLastName').value = item.last_name || '';
+        document.getElementById('editNationalId').value = item.national_id || '';
+        document.getElementById('editDob').value = item.date_of_birth || '';
+        document.getElementById('editReligion').value = item.religion || '';
+        document.getElementById('editNationality').value = item.nationality || '';
+        document.getElementById('editPhone').value = item.phone || '';
+        document.getElementById('editHouseNumber').value = item.house_number || '';
+        document.getElementById('editVillageNo').value = item.village_no || '';
+        document.getElementById('editSoi').value = item.soi || '';
+        document.getElementById('editRoad').value = item.road || '';
+        document.getElementById('editSubDistrict').value = item.sub_district || '';
+        document.getElementById('editDistrict').value = item.district || '';
+        document.getElementById('editProvince').value = item.province || '';
+        document.getElementById('editPostalCode').value = item.postal_code || '';
+        document.getElementById('editMoveInDate').value = item.move_in_date || '';
+        document.getElementById('editAdmissionType').value = item.admission_type || '';
+
+        const modal = new bootstrap.Modal(document.getElementById('editModal'));
+        modal.show();
+    }
+
+    document.getElementById('saveEditBtn').addEventListener('click', async function () {
+        const btn = this;
+        btn.disabled = true;
+        btn.innerHTML = '<span class="spinner-border spinner-border-sm me-2"></span> กำลังบันทึก...';
+
+        const payload = {
+            id: parseInt(document.getElementById('editId').value),
+            prefix: document.getElementById('editPrefix').value,
+            first_name: document.getElementById('editFirstName').value.trim(),
+            last_name: document.getElementById('editLastName').value.trim(),
+            national_id: document.getElementById('editNationalId').value.trim(),
+            date_of_birth: document.getElementById('editDob').value,
+            religion: document.getElementById('editReligion').value.trim(),
+            nationality: document.getElementById('editNationality').value.trim(),
+            phone: document.getElementById('editPhone').value.trim(),
+            house_number: document.getElementById('editHouseNumber').value.trim(),
+            village_no: document.getElementById('editVillageNo').value.trim(),
+            soi: document.getElementById('editSoi').value.trim(),
+            road: document.getElementById('editRoad').value.trim(),
+            sub_district: document.getElementById('editSubDistrict').value.trim(),
+            district: document.getElementById('editDistrict').value.trim(),
+            province: document.getElementById('editProvince').value.trim(),
+            postal_code: document.getElementById('editPostalCode').value.trim(),
+            move_in_date: document.getElementById('editMoveInDate').value || null
+        };
+
+        if (!payload.first_name || !payload.last_name || !payload.national_id) {
+            alert('กรุณากรอกชื่อ นามสกุล และเลขประจำตัวประชาชน');
+            btn.disabled = false;
+            btn.innerHTML = '<i class="fas fa-save me-1"></i> บันทึกการแก้ไข';
+            return;
+        }
+
+        try {
+            const res = await fetch(API_BASE + 'update_applicant.php', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                credentials: 'include',
+                body: JSON.stringify(payload)
+            });
+            const result = await res.json();
+            if (result.success) {
+                bootstrap.Modal.getInstance(document.getElementById('editModal')).hide();
+                loadData(currentGrade);
+            } else {
+                alert(result.error || 'ไม่สามารถบันทึกได้');
+            }
+        } catch (err) {
+            alert('ไม่สามารถเชื่อมต่อเซิร์ฟเวอร์ได้');
+        } finally {
+            btn.disabled = false;
+            btn.innerHTML = '<i class="fas fa-save me-1"></i> บันทึกการแก้ไข';
+        }
+    });
+
+    // --- Delete Single Applicant ---
+    async function deleteSingleApplicant(id) {
+        try {
+            const res = await fetch(API_BASE + 'delete_applicant.php', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                credentials: 'include',
+                body: JSON.stringify({ id })
+            });
+            const result = await res.json();
+            if (result.success) {
+                loadData(currentGrade);
+            } else {
+                alert(result.error || 'ไม่สามารถลบได้');
+            }
+        } catch (err) {
+            alert('ไม่สามารถเชื่อมต่อเซิร์ฟเวอร์ได้');
+        }
+    }
+
+    // --- Delete Confirm Modal ---
+    let pendingDeleteAction = null;
+    let pendingDeleteRequiresInput = false;
+
+    function showDeleteConfirm(message, requireInput, action) {
+        document.getElementById('deleteConfirmText').innerHTML = message;
+        const inputGroup = document.getElementById('deleteConfirmInputGroup');
+        const input = document.getElementById('deleteConfirmInput');
+        if (requireInput) {
+            inputGroup.classList.remove('hidden');
+            input.value = '';
+        } else {
+            inputGroup.classList.add('hidden');
+        }
+        pendingDeleteAction = action;
+        pendingDeleteRequiresInput = requireInput;
+        const modal = new bootstrap.Modal(document.getElementById('deleteConfirmModal'));
+        modal.show();
+    }
+
+    document.getElementById('confirmDeleteBtn').addEventListener('click', function () {
+        if (pendingDeleteRequiresInput) {
+            const input = document.getElementById('deleteConfirmInput').value.trim();
+            if (input !== 'ยืนยันลบ') {
+                alert('กรุณาพิมพ์ "ยืนยันลบ" ให้ถูกต้อง');
+                return;
+            }
+        }
+        bootstrap.Modal.getInstance(document.getElementById('deleteConfirmModal')).hide();
+        if (pendingDeleteAction) pendingDeleteAction();
+        pendingDeleteAction = null;
+    });
+
+    // --- Delete All Buttons ---
+    async function deleteAllApplicants(grade) {
+        try {
+            const payload = grade ? { grade } : {};
+            const res = await fetch(API_BASE + 'delete_all.php', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                credentials: 'include',
+                body: JSON.stringify(payload)
+            });
+            const result = await res.json();
+            if (result.success) {
+                alert(result.message);
+                if (currentView === 'data') loadData(currentGrade);
+            } else {
+                alert(result.error || 'ไม่สามารถลบได้');
+            }
+        } catch (err) {
+            alert('ไม่สามารถเชื่อมต่อเซิร์ฟเวอร์ได้');
+        }
+    }
+
+    document.getElementById('deleteAllM1Btn').addEventListener('click', function () {
+        showDeleteConfirm('คุณต้องการ<strong class="text-danger">ลบข้อมูลผู้สมัคร ม.1 ทั้งหมด</strong>หรือไม่?<br>การดำเนินการนี้ไม่สามารถกู้คืนได้', true, () => deleteAllApplicants('m1'));
+    });
+
+    document.getElementById('deleteAllM4Btn').addEventListener('click', function () {
+        showDeleteConfirm('คุณต้องการ<strong class="text-danger">ลบข้อมูลผู้สมัคร ม.4 ทั้งหมด</strong>หรือไม่?<br>การดำเนินการนี้ไม่สามารถกู้คืนได้', true, () => deleteAllApplicants('m4'));
+    });
+
+    document.getElementById('deleteAllBtn').addEventListener('click', function () {
+        showDeleteConfirm('คุณต้องการ<strong class="text-danger">ลบข้อมูลผู้สมัครทั้งหมด (ทั้ง ม.1 และ ม.4)</strong>หรือไม่?<br>การดำเนินการนี้ไม่สามารถกู้คืนได้', true, () => deleteAllApplicants(null));
+    });
+
+    // --- Change Password ---
+    document.getElementById('changePasswordBtn').addEventListener('click', async function () {
+        const btn = this;
+        const currentPw = document.getElementById('currentPassword').value;
+        const newPw = document.getElementById('newPassword').value;
+        const confirmPw = document.getElementById('confirmPassword').value;
+
+        if (!currentPw || !newPw || !confirmPw) {
+            alert('กรุณากรอกข้อมูลให้ครบทุกช่อง');
+            return;
+        }
+        if (newPw.length < 4) {
+            alert('รหัสผ่านใหม่ต้องมีอย่างน้อย 4 ตัวอักษร');
+            return;
+        }
+        if (newPw !== confirmPw) {
+            alert('รหัสผ่านใหม่ไม่ตรงกัน');
+            return;
+        }
+
+        btn.disabled = true;
+        btn.innerHTML = '<span class="spinner-border spinner-border-sm me-2"></span> กำลังบันทึก...';
+
+        try {
+            const res = await fetch(API_BASE + 'change_password.php', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                credentials: 'include',
+                body: JSON.stringify({ current_password: currentPw, new_password: newPw })
+            });
+            const result = await res.json();
+            if (result.success) {
+                document.getElementById('currentPassword').value = '';
+                document.getElementById('newPassword').value = '';
+                document.getElementById('confirmPassword').value = '';
+                const msg = document.getElementById('passwordSaveMsg');
+                msg.classList.remove('hidden');
+                setTimeout(() => msg.classList.add('hidden'), 3000);
+            } else {
+                alert(result.error || 'ไม่สามารถเปลี่ยนรหัสผ่านได้');
+            }
+        } catch (err) {
+            alert('ไม่สามารถเชื่อมต่อเซิร์ฟเวอร์ได้');
+        } finally {
+            btn.disabled = false;
+            btn.innerHTML = '<i class="fas fa-key me-2"></i> เปลี่ยนรหัสผ่าน';
+        }
     });
 
     // --- Utility Functions ---

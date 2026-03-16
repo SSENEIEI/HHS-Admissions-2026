@@ -220,6 +220,195 @@
                     </button>
                     <span class="ms-3 text-success fw-bold hidden" id="settingsSaveMsg"><i class="fas fa-check-circle me-1"></i> บันทึกเรียบร้อย</span>
                 </div>
+
+                <!-- ตั้งค่ารหัสผ่าน -->
+                <div class="row g-4 mt-0">
+                    <div class="col-12">
+                        <div class="card border-0 shadow-sm">
+                            <div class="card-header bg-white border-bottom py-3">
+                                <h6 class="mb-0 fw-bold"><i class="fas fa-key me-2 text-info"></i>เปลี่ยนรหัสผ่านผู้ดูแล</h6>
+                            </div>
+                            <div class="card-body p-4">
+                                <div class="row g-3">
+                                    <div class="col-md-4">
+                                        <label class="form-label text-muted small">รหัสผ่านปัจจุบัน</label>
+                                        <input type="password" class="form-control" id="currentPassword" placeholder="กรอกรหัสผ่านปัจจุบัน" autocomplete="current-password">
+                                    </div>
+                                    <div class="col-md-4">
+                                        <label class="form-label text-muted small">รหัสผ่านใหม่</label>
+                                        <input type="password" class="form-control" id="newPassword" placeholder="กรอกรหัสผ่านใหม่ (อย่างน้อย 4 ตัว)" autocomplete="new-password">
+                                    </div>
+                                    <div class="col-md-4">
+                                        <label class="form-label text-muted small">ยืนยันรหัสผ่านใหม่</label>
+                                        <input type="password" class="form-control" id="confirmPassword" placeholder="กรอกรหัสผ่านใหม่อีกครั้ง" autocomplete="new-password">
+                                    </div>
+                                </div>
+                                <div class="mt-3">
+                                    <button class="btn btn-info text-white fw-bold" id="changePasswordBtn">
+                                        <i class="fas fa-key me-2"></i> เปลี่ยนรหัสผ่าน
+                                    </button>
+                                    <span class="ms-3 text-success fw-bold hidden" id="passwordSaveMsg"><i class="fas fa-check-circle me-1"></i> เปลี่ยนรหัสผ่านเรียบร้อย</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- ลบข้อมูลทั้งหมด -->
+                <div class="row g-4 mt-0">
+                    <div class="col-12">
+                        <div class="card border-0 shadow-sm border-danger">
+                            <div class="card-header bg-white border-bottom py-3">
+                                <h6 class="mb-0 fw-bold text-danger"><i class="fas fa-exclamation-triangle me-2"></i>เขตอันตราย — ลบข้อมูล</h6>
+                            </div>
+                            <div class="card-body p-4">
+                                <p class="text-muted small mb-3">การลบข้อมูลจะไม่สามารถกู้คืนได้ กรุณาดาวน์โหลด Excel ก่อนลบ</p>
+                                <div class="d-flex flex-wrap gap-2">
+                                    <button class="btn btn-outline-danger fw-bold" id="deleteAllM1Btn">
+                                        <i class="fas fa-trash-alt me-1"></i> ลบข้อมูล ม.1 ทั้งหมด
+                                    </button>
+                                    <button class="btn btn-outline-danger fw-bold" id="deleteAllM4Btn">
+                                        <i class="fas fa-trash-alt me-1"></i> ลบข้อมูล ม.4 ทั้งหมด
+                                    </button>
+                                    <button class="btn btn-danger fw-bold" id="deleteAllBtn">
+                                        <i class="fas fa-trash-alt me-1"></i> ลบข้อมูลทั้งหมด
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Edit Modal -->
+    <div class="modal fade" id="editModal" tabindex="-1">
+        <div class="modal-dialog modal-lg">
+            <div class="modal-content">
+                <div class="modal-header" style="background: var(--primary); color: white;">
+                    <h5 class="modal-title">
+                        <i class="fas fa-edit me-2"></i> แก้ไขข้อมูลผู้สมัคร
+                    </h5>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body p-4">
+                    <input type="hidden" id="editId">
+                    <div class="row g-3">
+                        <div class="col-md-3">
+                            <label class="form-label fw-bold">คำนำหน้า</label>
+                            <select class="form-select" id="editPrefix">
+                                <option value="เด็กชาย">เด็กชาย</option>
+                                <option value="เด็กหญิง">เด็กหญิง</option>
+                                <option value="นาย">นาย</option>
+                                <option value="นางสาว">นางสาว</option>
+                            </select>
+                        </div>
+                        <div class="col-md-4">
+                            <label class="form-label fw-bold">ชื่อ</label>
+                            <input type="text" class="form-control" id="editFirstName">
+                        </div>
+                        <div class="col-md-5">
+                            <label class="form-label fw-bold">นามสกุล</label>
+                            <input type="text" class="form-control" id="editLastName">
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label fw-bold">เลขประจำตัวประชาชน</label>
+                            <input type="text" class="form-control" id="editNationalId" maxlength="13">
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label fw-bold">วันเกิด</label>
+                            <input type="date" class="form-control" id="editDob">
+                        </div>
+                        <div class="col-md-4">
+                            <label class="form-label fw-bold">ศาสนา</label>
+                            <input type="text" class="form-control" id="editReligion">
+                        </div>
+                        <div class="col-md-4">
+                            <label class="form-label fw-bold">สัญชาติ</label>
+                            <input type="text" class="form-control" id="editNationality">
+                        </div>
+                        <div class="col-md-4">
+                            <label class="form-label fw-bold">เบอร์โทรศัพท์</label>
+                            <input type="text" class="form-control" id="editPhone" maxlength="10">
+                        </div>
+                        <div class="col-md-3">
+                            <label class="form-label fw-bold">บ้านเลขที่</label>
+                            <input type="text" class="form-control" id="editHouseNumber">
+                        </div>
+                        <div class="col-md-3">
+                            <label class="form-label fw-bold">หมู่ที่</label>
+                            <input type="text" class="form-control" id="editVillageNo">
+                        </div>
+                        <div class="col-md-3">
+                            <label class="form-label fw-bold">ซอย</label>
+                            <input type="text" class="form-control" id="editSoi">
+                        </div>
+                        <div class="col-md-3">
+                            <label class="form-label fw-bold">ถนน</label>
+                            <input type="text" class="form-control" id="editRoad">
+                        </div>
+                        <div class="col-md-3">
+                            <label class="form-label fw-bold">ตำบล</label>
+                            <input type="text" class="form-control" id="editSubDistrict">
+                        </div>
+                        <div class="col-md-3">
+                            <label class="form-label fw-bold">อำเภอ</label>
+                            <input type="text" class="form-control" id="editDistrict">
+                        </div>
+                        <div class="col-md-3">
+                            <label class="form-label fw-bold">จังหวัด</label>
+                            <input type="text" class="form-control" id="editProvince">
+                        </div>
+                        <div class="col-md-3">
+                            <label class="form-label fw-bold">รหัสไปรษณีย์</label>
+                            <input type="text" class="form-control" id="editPostalCode" maxlength="5">
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label fw-bold">วันที่ย้ายเข้า</label>
+                            <input type="date" class="form-control" id="editMoveInDate">
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label fw-bold">ประเภทการสมัคร</label>
+                            <input type="text" class="form-control" id="editAdmissionType" readonly>
+                        </div>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">
+                        <i class="fas fa-times me-1"></i> ยกเลิก
+                    </button>
+                    <button type="button" class="btn btn-primary" id="saveEditBtn">
+                        <i class="fas fa-save me-1"></i> บันทึกการแก้ไข
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Delete Confirmation Modal -->
+    <div class="modal fade" id="deleteConfirmModal" tabindex="-1">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <div class="modal-header bg-danger text-white">
+                    <h5 class="modal-title">
+                        <i class="fas fa-exclamation-triangle me-2"></i> ยืนยันการลบ
+                    </h5>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body p-4">
+                    <p id="deleteConfirmText" class="mb-3"></p>
+                    <div id="deleteConfirmInputGroup" class="hidden">
+                        <label class="form-label fw-bold text-danger">พิมพ์ "ยืนยันลบ" เพื่อดำเนินการ</label>
+                        <input type="text" class="form-control" id="deleteConfirmInput" placeholder="ยืนยันลบ">
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">ยกเลิก</button>
+                    <button type="button" class="btn btn-danger" id="confirmDeleteBtn">
+                        <i class="fas fa-trash-alt me-1"></i> ลบข้อมูล
+                    </button>
+                </div>
             </div>
         </div>
     </div>

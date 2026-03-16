@@ -1,0 +1,18 @@
+services:
+  - type: web
+    name: hhs-admissions-2026
+    runtime: docker
+    plan: free
+    envVars:
+      - key: DB_HOST
+        value: gateway01.ap-southeast-1.prod.aws.tidbcloud.com
+      - key: DB_PORT
+        value: "4000"
+      - key: DB_NAME
+        value: hhs_admissions_2026
+      - key: DB_USER
+        value: V1jdXBv7cywpxoF.root
+      - key: DB_PASS
+        sync: false
+      - key: DB_SSL
+        value: "true"
