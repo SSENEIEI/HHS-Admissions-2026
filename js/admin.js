@@ -459,7 +459,7 @@
             </div>` : ''}
             ${item.grade_level !== 'm4' ? `<div class="detail-row">
                 <span class="detail-label">ประเภทการสมัคร</span>
-                <span class="detail-value">${badgeHtml}</span>
+                <span class="detail-value">${isInZone ? 'นักเรียนในเขตบริการ' : 'นักเรียนนอกเขตบริการ'}</span>
             </div>` : ''}
             <div class="detail-row">
                 <span class="detail-label">วันที่สมัคร</span>
