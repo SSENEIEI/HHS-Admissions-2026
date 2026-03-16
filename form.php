@@ -62,14 +62,14 @@
                     </div>
                 </div>
 
-                <!-- Study Plan Section (shown only for ม.4) -->
+                <!-- Study Plan Section -->
                 <div class="form-section hidden" id="studyPlanSection">
                     <div class="form-section-title">
                         <i class="fas fa-book"></i> แผนการเรียน
                     </div>
                     <p class="text-muted mb-3" style="font-size: 0.88rem;">
                         <i class="fas fa-info-circle me-1"></i>
-                        กรุณาเลือกแผนการเรียนที่ต้องการ (เฉพาะ ม.4)
+                        กรุณาเลือกแผนการเรียนที่ต้องการ
                     </p>
                     <div class="row g-3">
                         <div class="col-md-6">

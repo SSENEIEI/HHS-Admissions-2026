@@ -248,7 +248,7 @@
         const thead = document.getElementById('tableHead');
         let headerHtml = '<tr><th>ลำดับ</th><th>เลขที่สมัคร</th><th>ชื่อ-นามสกุล</th><th>เลขประจำตัวประชาชน</th><th>เบอร์โทร</th>';
         if (isTalentRound) headerHtml += '<th>ความสามารถพิเศษ</th>';
-        if (isM4) headerHtml += '<th>แผนการเรียน</th>';
+        headerHtml += '<th>แผนการเรียน</th>';
         if (!isM4) headerHtml += '<th>ประเภท</th>';
         headerHtml += '<th>วันที่สมัคร</th><th>จัดการ</th></tr>';
         thead.innerHTML = headerHtml;
@@ -281,7 +281,7 @@
 
             let extraCols = '';
             if (isTalentRound) extraCols += `<td>${escapeHtml(item.talent_type) || '-'}</td>`;
-            if (isM4) extraCols += `<td>${escapeHtml(item.study_plan) || '-'}</td>`;
+            extraCols += `<td>${escapeHtml(item.study_plan) || '-'}</td>`;
 
             let zoneTd = '';
             if (!isM4) {
@@ -581,14 +581,10 @@
             talentGroup.classList.add('hidden');
         }
 
-        // Study plan field
+        // Study plan field (show for all grades)
         const studyPlanGroup = document.getElementById('editStudyPlanGroup');
-        if (item.grade_level === 'm4') {
-            studyPlanGroup.classList.remove('hidden');
-            document.getElementById('editStudyPlan').value = item.study_plan || '';
-        } else {
-            studyPlanGroup.classList.add('hidden');
-        }
+        studyPlanGroup.classList.remove('hidden');
+        document.getElementById('editStudyPlan').value = item.study_plan || '';
 
         const modal = new bootstrap.Modal(document.getElementById('editModal'));
         modal.show();

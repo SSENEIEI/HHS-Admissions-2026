@@ -113,9 +113,9 @@ if ($admissionRound === 'ความสามารถพิเศษ' && !in_a
     exit;
 }
 
-// Validate study plan for ม.4
+// Validate study plan for all grades
 $validPlans = ['วิทยาศาสตร์-คณิตศาสตร์', 'ภาษาอังกฤษ-คณิตศาสตร์', 'ภาษาอังกฤษ-ภาษาจีน', 'ภาษาอังกฤษ-ภาษาญี่ปุ่น', 'ศิลป์-ภาษาอังกฤษ', 'ศิลป์-การงานอาชีพ'];
-if ($data['grade_level'] === 'm4' && !in_array($studyPlan, $validPlans)) {
+if (!in_array($studyPlan, $validPlans)) {
     http_response_code(400);
     echo json_encode(['success' => false, 'error' => 'กรุณาเลือกแผนการเรียน']);
     exit;

@@ -32,16 +32,15 @@
         document.getElementById('talentType').setAttribute('required', '');
     }
 
-    // Show study plan section for ม.4
-    if (grade === 'm4') {
-        document.getElementById('studyPlanSection').classList.remove('hidden');
-        document.getElementById('studyPlan').setAttribute('required', '');
+    // Show study plan section for all grades
+    document.getElementById('studyPlanSection').classList.remove('hidden');
+    document.getElementById('studyPlan').setAttribute('required', '');
 
-        // ม.4 ไม่ต้องกรอกวันที่ย้ายเข้า, ระยะเวลาอยู่อาศัย, ประเภทการสมัคร
+    // ม.4 ไม่ต้องกรอกวันที่ย้ายเข้า, ระยะเวลาอยู่อาศัย, ประเภทการสมัคร
+    if (grade === 'm4') {
         document.getElementById('moveInDateGroup').classList.add('hidden');
         document.getElementById('residenceDurationGroup').classList.add('hidden');
         document.getElementById('admissionTypeSection').classList.add('hidden');
-        // Remove required from move-in date and address selects
         ['province', 'district', 'subDistrict', 'moveInDate'].forEach(id => {
             const el = document.getElementById(id);
             if (el) el.removeAttribute('required');
@@ -318,10 +317,8 @@
             requiredFields.push({ id: 'talentType', type: 'select' });
         }
 
-        // Study plan required for ม.4
-        if (grade === 'm4') {
-            requiredFields.push({ id: 'studyPlan', type: 'select' });
-        }
+        // Study plan required for all grades
+        requiredFields.push({ id: 'studyPlan', type: 'select' });
 
         requiredFields.forEach(f => {
             const el = document.getElementById(f.id);

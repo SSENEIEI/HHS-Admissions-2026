@@ -19,7 +19,7 @@
             </div>
             <h1>โรงเรียนหัวหิน</h1>
             <h2>ระบบรับสมัครนักเรียน ปีการศึกษา 2569</h2>
-            <p class="subtitle">Hua Hin School — Student Admission System Academic Year 2026</p>
+            <p class="subtitle">Hua Hin School — Student Admission System 2026</p>
         </div>
     </header>
 
