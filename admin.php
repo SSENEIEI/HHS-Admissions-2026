@@ -107,7 +107,7 @@
                         </div>
                     </div>
                 </div>
-                <div class="col-md-4">
+                <div class="col-md-4" id="statInZoneCard">
                     <div class="stat-card">
                         <div class="stat-icon green"><i class="fas fa-map-marker-alt"></i></div>
                         <div>
@@ -116,7 +116,7 @@
                         </div>
                     </div>
                 </div>
-                <div class="col-md-4">
+                <div class="col-md-4" id="statOutZoneCard">
                     <div class="stat-card">
                         <div class="stat-icon orange"><i class="fas fa-map-pin"></i></div>
                         <div>
@@ -416,11 +416,11 @@
                             <label class="form-label fw-bold">รหัสไปรษณีย์</label>
                             <input type="text" class="form-control" id="editPostalCode" maxlength="5">
                         </div>
-                        <div class="col-md-6">
+                        <div class="col-md-6" id="editMoveInDateGroup">
                             <label class="form-label fw-bold">วันที่ย้ายเข้า</label>
                             <input type="date" class="form-control" id="editMoveInDate">
                         </div>
-                        <div class="col-md-6">
+                        <div class="col-md-6" id="editAdmissionTypeGroup">
                             <label class="form-label fw-bold">ประเภทการสมัคร</label>
                             <input type="text" class="form-control" id="editAdmissionType" readonly>
                         </div>

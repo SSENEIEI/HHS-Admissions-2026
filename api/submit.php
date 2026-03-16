@@ -134,13 +134,13 @@ if ($stmt->fetch()) {
 // ม.1 ในเขต = 11xxxx, ม.1 นอกเขต = 12xxxx, ม.4 = 41xxxx
 if ($data['grade_level'] === 'm1') {
     $isInZone = $admissionType === 'ในเขตบริการ';
-    $prefix = $isInZone ? '11' : '12';
+    $appPrefix = $isInZone ? '11' : '12';
 } else {
-    $prefix = '41';
+    $appPrefix = '41';
 }
 
 $stmt = $pdo->prepare("SELECT application_no FROM applicants WHERE application_no LIKE ? ORDER BY application_no DESC LIMIT 1");
-$stmt->execute([$prefix . '%']);
+$stmt->execute([$appPrefix . '%']);
 $last = $stmt->fetchColumn();
 if ($last) {
     $lastNum = intval(substr($last, 2));
@@ -148,14 +148,14 @@ if ($last) {
 } else {
     $nextNum = 1;
 }
-$applicationNo = $prefix . str_pad($nextNum, 4, '0', STR_PAD_LEFT);
+$applicationNo = $appPrefix . str_pad($nextNum, 4, '0', STR_PAD_LEFT);
 
 // Ensure unique application_no (handle race condition)
 $stmt = $pdo->prepare("SELECT id FROM applicants WHERE application_no = ?");
 $stmt->execute([$applicationNo]);
 while ($stmt->fetch()) {
     $nextNum++;
-    $applicationNo = $prefix . str_pad($nextNum, 4, '0', STR_PAD_LEFT);
+    $applicationNo = $appPrefix . str_pad($nextNum, 4, '0', STR_PAD_LEFT);
     $stmt->execute([$applicationNo]);
 }
 

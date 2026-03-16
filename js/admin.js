@@ -229,6 +229,11 @@
         document.getElementById('statTotal').textContent = stats.total;
         document.getElementById('statInZone').textContent = stats.in_zone;
         document.getElementById('statOutZone').textContent = stats.out_zone;
+
+        // Hide zone stats for ม.4
+        const showZone = currentGrade !== 'm4';
+        document.getElementById('statInZoneCard').classList.toggle('hidden', !showZone);
+        document.getElementById('statOutZoneCard').classList.toggle('hidden', !showZone);
     }
 
     // --- Render Table ---
@@ -243,8 +248,9 @@
         const thead = document.getElementById('tableHead');
         let headerHtml = '<tr><th>ลำดับ</th><th>เลขที่สมัคร</th><th>ชื่อ-นามสกุล</th><th>เลขประจำตัวประชาชน</th><th>เบอร์โทร</th>';
         if (isTalentRound) headerHtml += '<th>ความสามารถพิเศษ</th>';
-        if (isM4) headerHtml += '<th>แผนการเรียน</th>';
-        headerHtml += '<th>ประเภท</th><th>วันที่สมัคร</th><th>จัดการ</th></tr>';
+        headerHtml += '<th>แผนการเรียน</th>';
+        if (!isM4) headerHtml += '<th>ประเภท</th>';
+        headerHtml += '<th>วันที่สมัคร</th><th>จัดการ</th></tr>';
         thead.innerHTML = headerHtml;
 
         if (data.length === 0) {
@@ -275,7 +281,12 @@
 
             let extraCols = '';
             if (isTalentRound) extraCols += `<td>${escapeHtml(item.talent_type) || '-'}</td>`;
-            if (isM4) extraCols += `<td>${escapeHtml(item.study_plan) || '-'}</td>`;
+            extraCols += `<td>${escapeHtml(item.study_plan) || '-'}</td>`;
+
+            let zoneTd = '';
+            if (!isM4) {
+                zoneTd = `<td><span class="badge-zone ${badgeClass}">${badgeText}</span></td>`;
+            }
 
             tr.innerHTML = `
                 <td>${idx + 1}</td>
@@ -284,7 +295,7 @@
                 <td style="font-family: monospace; font-size: 0.85rem;">${formattedNid}</td>
                 <td>${escapeHtml(formatPhone(item.phone))}</td>
                 ${extraCols}
-                <td><span class="badge-zone ${badgeClass}">${badgeText}</span></td>
+                ${zoneTd}
                 <td>${createdDate}</td>
                 <td>
                     <button class="btn-view" title="ดูรายละเอียด" data-id="${item.id}">
@@ -372,7 +383,7 @@
                     เลขที่สมัคร: ${escapeHtml(item.application_no)}
                 </strong><br>
                 <span class="text-muted">${gradeName} (${escapeHtml(roundLabel)})</span><br>
-                <div class="mt-2">${badgeHtml}</div>
+                ${item.grade_level !== 'm4' ? `<div class="mt-2">${badgeHtml}</div>` : ''}
             </div>
 
             <div class="detail-section-title">
@@ -446,10 +457,10 @@
                 <span class="detail-label">แผนการเรียน</span>
                 <span class="detail-value">${escapeHtml(item.study_plan)}</span>
             </div>` : ''}
-            <div class="detail-row">
+            ${item.grade_level !== 'm4' ? `<div class="detail-row">
                 <span class="detail-label">ประเภทการสมัคร</span>
                 <span class="detail-value">${badgeHtml}</span>
-            </div>
+            </div>` : ''}
             <div class="detail-row">
                 <span class="detail-label">วันที่สมัคร</span>
                 <span class="detail-value">${item.created_at ? formatThaiDate(item.created_at) : '-'}</span>
@@ -547,6 +558,10 @@
         document.getElementById('editDistrict').value = item.district || '';
         document.getElementById('editProvince').value = item.province || '';
         document.getElementById('editPostalCode').value = item.postal_code || '';
+        // Hide move-in date and admission type for ม.4
+        const isM4 = item.grade_level === 'm4';
+        document.getElementById('editMoveInDateGroup').classList.toggle('hidden', isM4);
+        document.getElementById('editAdmissionTypeGroup').classList.toggle('hidden', isM4);
         document.getElementById('editMoveInDate').value = item.move_in_date || '';
         document.getElementById('editAdmissionType').value = item.admission_type || '';
 
