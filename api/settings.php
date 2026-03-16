@@ -4,7 +4,7 @@ require_once 'config.php';
 
 // GET — anyone can read system status (form needs it)
 if ($_SERVER['REQUEST_METHOD'] === 'GET') {
-    $stmt = $pdo->query("SELECT setting_key, setting_value FROM system_settings");
+    $stmt = $pdo->query("SELECT setting_key, setting_value FROM system_settings WHERE setting_key != 'admin_password'");
     $settings = [];
     while ($row = $stmt->fetch()) {
         $settings[$row['setting_key']] = $row['setting_value'];

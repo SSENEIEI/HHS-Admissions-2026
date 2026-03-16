@@ -22,12 +22,12 @@ if (file_exists($envFile)) {
     }
 }
 
-$host     = $_ENV['DB_HOST'] ?? 'localhost';
-$port     = $_ENV['DB_PORT'] ?? '3306';
-$dbname   = $_ENV['DB_NAME'] ?? 'hhs_admissions_2026';
-$username = $_ENV['DB_USER'] ?? 'root';
-$password = $_ENV['DB_PASS'] ?? '';
-$useSSL   = ($_ENV['DB_SSL'] ?? 'false') === 'true';
+$host     = $_ENV['DB_HOST'] ?? getenv('DB_HOST') ?: 'localhost';
+$port     = $_ENV['DB_PORT'] ?? getenv('DB_PORT') ?: '3306';
+$dbname   = $_ENV['DB_NAME'] ?? getenv('DB_NAME') ?: 'hhs_admissions_2026';
+$username = $_ENV['DB_USER'] ?? getenv('DB_USER') ?: 'root';
+$password = $_ENV['DB_PASS'] ?? getenv('DB_PASS') ?: '';
+$useSSL   = ($_ENV['DB_SSL'] ?? getenv('DB_SSL') ?: 'false') === 'true';
 
 try {
     $dsn = "mysql:host=$host;port=$port;charset=utf8mb4";
