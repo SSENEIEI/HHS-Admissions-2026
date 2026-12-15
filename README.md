@@ -24,7 +24,7 @@
 - **Frontend:** HTML, CSS, JavaScript และ Bootstrap 5
 - **ส่งออกรายงาน:** SheetJS (XLSX)
 - **เครื่องมือพัฒนา:** XAMPP และ Visual Studio Code
-- **สภาพแวดล้อมเพิ่มเติม:** มี Dockerfile สำหรับเตรียมรันระบบแบบ container
+- **เพิ่มเติม:** มี Dockerfile สำหรับเตรียมรันระบบแบบ container
 
 ## การตั้งค่าเบื้องต้น
 
