@@ -27,6 +27,7 @@ $port     = $_ENV['DB_PORT'] ?? getenv('DB_PORT') ?: '3306';
 $dbname   = $_ENV['DB_NAME'] ?? getenv('DB_NAME') ?: 'hhs_admissions_2026';
 $username = $_ENV['DB_USER'] ?? getenv('DB_USER') ?: 'root';
 $password = $_ENV['DB_PASS'] ?? getenv('DB_PASS') ?: '';
+$initialAdminPassword = $_ENV['ADMIN_INITIAL_PASSWORD'] ?? getenv('ADMIN_INITIAL_PASSWORD') ?: '';
 $useSSL   = ($_ENV['DB_SSL'] ?? getenv('DB_SSL') ?: 'false') === 'true';
 
 try {
@@ -117,11 +118,11 @@ try {
         ('close_message_m4_talent', 'ขณะนี้ระบบรับสมัครนักเรียนชั้น ม.4 (ความสามารถพิเศษ) ปิดรับสมัครแล้ว'),
         ('announcement', 'โรงเรียนหัวหินเปิดรับสมัครนักเรียนระดับชั้น ม.1 และ ม.4 ภายในวันที่ 18 มีนาคม ถึง 29 มีนาคม พ.ศ. 2569')");
 
-    // Insert default admin password (hashed) if not exist
+    // Set an initial admin password from local environment configuration.
     $checkPw = $pdo->query("SELECT 1 FROM system_settings WHERE setting_key = 'admin_password'");
-    if ($checkPw->rowCount() === 0) {
+    if ($checkPw->rowCount() === 0 && $initialAdminPassword !== '') {
         $stmt = $pdo->prepare("INSERT INTO system_settings (setting_key, setting_value) VALUES ('admin_password', ?)");
-        $stmt->execute([password_hash('admin', PASSWORD_DEFAULT)]);
+        $stmt->execute([password_hash($initialAdminPassword, PASSWORD_DEFAULT)]);
     }
 
 } catch (PDOException $e) {
